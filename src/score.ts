@@ -37,6 +37,10 @@ export function recordPicture(
   };
 }
 
+export function allClean(summary: Summary) {
+  return summary.entered > 0 && summary.correct === summary.entered;
+}
+
 export function recordReveal(
   summary: Summary,
   alreadyEntered: boolean,

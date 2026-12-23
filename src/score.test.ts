@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  allClean,
   freshSummary,
   recordAnswer,
   recordPicture,
@@ -26,6 +27,18 @@ describe('score', () => {
     expect(shown.revealed).toBe(1);
     expect(shown.entered).toBe(1);
     expect(recordReveal(shown, true, true)).toEqual(shown);
+  });
+
+  it('is a clean round only when every entered problem was solved cleanly', () => {
+    expect(allClean(freshSummary)).toBe(false);
+    const solved = recordAnswer(freshSummary, true, false);
+    expect(allClean(solved)).toBe(true);
+    const shown = recordReveal(
+      recordPicture(freshSummary, false, false),
+      true,
+      false,
+    );
+    expect(allClean(shown)).toBe(false);
   });
 
   it('still counts a clean answer after the picture', () => {

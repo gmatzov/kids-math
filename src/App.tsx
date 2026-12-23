@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import LanguageFlag from './components/LanguageFlag';
-import type { Copy } from './i18n';
 import { text } from './i18n';
 import {
   checkAnswer,
@@ -14,24 +13,12 @@ import {
   type RoundState,
 } from './round';
 import { digitCap } from './typing';
+import EndScreen from './screens/EndScreen';
 import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
 import { playCheer } from './sound';
 import { loadSettings, saveSettings } from './storage';
 import type { Settings } from './types';
-
-function DoneScreen({ labels, onHome }: { labels: Copy; onHome: () => void }) {
-  return (
-    <main className="page">
-      <div className="column">
-        <h1>{labels.allDone}</h1>
-        <button type="button" className="go" onClick={onHome}>
-          {labels.home}
-        </button>
-      </div>
-    </main>
-  );
-}
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
@@ -96,8 +83,13 @@ export default function App() {
           onNext={() => setRound(nextProblem(round, settings))}
         />
       ) : null}
-      {screen === 'done' ? (
-        <DoneScreen labels={labels} onHome={goHome} />
+      {screen === 'done' && round ? (
+        <EndScreen
+          labels={labels}
+          summary={round.summary}
+          onAgain={() => setRound(startRound(settings))}
+          onHome={goHome}
+        />
       ) : null}
     </>
   );

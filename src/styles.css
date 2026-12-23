@@ -190,6 +190,37 @@ button:focus-visible {
   color: #e07a5f;
 }
 
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  min-height: 64px;
+  align-items: center;
+  padding: 8px 16px;
+  border: 3px solid #e6d3c2;
+  border-radius: 16px;
+  background: #fffaf2;
+  font-size: 1.3rem;
+}
+
+.score strong {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fun {
+  margin: 0;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
 .feedback,
 .nudge {
   min-height: 1.4em;
