@@ -3,6 +3,7 @@ type ChoiceButtonsProps = {
   selected: number | null;
   faded: number[];
   marked: number | null;
+  locked: boolean;
   onSelect: (value: number) => void;
 };
 
@@ -11,6 +12,7 @@ export default function ChoiceButtons({
   selected,
   faded,
   marked,
+  locked,
   onSelect,
 }: ChoiceButtonsProps) {
   return (
@@ -21,7 +23,7 @@ export default function ChoiceButtons({
           type="button"
           className={choice === marked ? 'choice is-marked' : 'choice'}
           aria-pressed={choice === selected}
-          disabled={faded.includes(choice)}
+          disabled={locked || faded.includes(choice)}
           onClick={() => onSelect(choice)}
         >
           {choice === marked ? `✓ ${choice}` : choice}

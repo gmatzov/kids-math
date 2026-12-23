@@ -8,28 +8,29 @@ type LanguageFlagProps = {
 
 function EnglishFlag() {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <rect width="48" height="48" fill="#ffffff" />
-      <rect x="19" width="10" height="48" fill="#cf142b" />
-      <rect y="19" width="48" height="10" fill="#cf142b" />
+    <svg viewBox="0 0 300 180" aria-hidden="true">
+      <rect width="300" height="180" fill="#ffffff" />
+      <rect x="132" width="36" height="180" fill="#ce1126" />
+      <rect y="72" width="300" height="36" fill="#ce1126" />
     </svg>
   );
 }
 
 function IsraelFlag() {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <rect width="48" height="48" fill="#ffffff" />
-      <rect y="6" width="48" height="6" fill="#0038b8" />
-      <rect y="36" width="48" height="6" fill="#0038b8" />
+    <svg viewBox="0 0 220 160" aria-hidden="true">
+      <rect width="220" height="160" fill="#ffffff" />
+      <rect y="15" width="220" height="25" fill="#0038b8" />
+      <rect y="120" width="220" height="25" fill="#0038b8" />
       <g
         fill="none"
         stroke="#0038b8"
-        strokeWidth="1.7"
-        transform="translate(24 18)"
+        strokeWidth="6"
+        strokeLinejoin="miter"
+        strokeMiterlimit="4"
       >
-        <polygon points="0,-7.2 6.2,4.2 -6.2,4.2" />
-        <polygon points="0,7.2 6.2,-4.2 -6.2,-4.2" />
+        <path d="M110 52 L134.25 94 H85.75 Z" />
+        <path d="M110 108 L134.25 66 H85.75 Z" />
       </g>
     </svg>
   );

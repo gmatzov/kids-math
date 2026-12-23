@@ -76,6 +76,20 @@ export default function PlayScreen({
   if (round.feedback === 'wrong') feedback = labels.tryAgain;
   if (round.feedback === 'revealed') feedback = labels.hereIsTheAnswer;
 
+  const feedbackClass =
+    round.feedback === 'correct'
+      ? 'feedback is-good'
+      : round.feedback === 'wrong'
+        ? 'feedback is-retry'
+        : 'feedback';
+  const hintClass = [
+    'help',
+    round.hintOpen ? 'is-open' : '',
+    round.nudge ? 'blink' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <main className="page">
       <div
@@ -95,90 +109,105 @@ export default function PlayScreen({
             onToggle={onToggleSound}
           />
         </div>
-        <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
-        <p className="progress">
-          {progressText(labels, settings.length, round.index)}
-        </p>
-        {round.total !== null ? (
-          <div className="stars" aria-hidden="true">
-            {round.outcomes.map((outcome, star) => (
-              <span
-                key={star}
-                className={outcome === 'correct' ? 'star is-full' : 'star'}
-              >
-                {outcome === 'correct' ? '★' : '☆'}
-              </span>
-            ))}
+        <div className="play-scroll">
+          <div className="stage">
+            {round.hintOpen ? (
+              <HintVisual
+                equation={round.equation}
+                range={settings.range}
+                labels={labels}
+              />
+            ) : (
+              <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
+            )}
           </div>
-        ) : null}
-        <Equation
-          equation={round.equation}
-          reveal={round.status === 'revealed'}
-        />
-        {round.hintOpen ? (
-          <HintVisual
+          <p className="progress">
+            {progressText(labels, settings.length, round.index)}
+          </p>
+          {round.total !== null ? (
+            <div className="stars" aria-hidden="true">
+              {round.outcomes.map((outcome, star) => (
+                <span
+                  key={star}
+                  className={outcome === 'correct' ? 'star is-full' : 'star'}
+                >
+                  {outcome === 'correct' ? '★' : '☆'}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          <Equation
             equation={round.equation}
-            range={settings.range}
-            labels={labels}
+            reveal={round.status === 'revealed'}
           />
-        ) : null}
-        <p className="feedback" aria-live="polite">
-          {feedback}
-        </p>
-        {round.nudge ? <p className="nudge">{labels.tryHint}</p> : null}
-        {round.mode === 'choices' ? (
-          <ChoiceButtons
-            choices={round.choices}
-            selected={round.selected}
-            faded={round.faded}
-            marked={round.status === 'revealed' ? round.equation.answer : null}
-            onSelect={onSelect}
-          />
-        ) : (
-          <>
-            <p
-              key={round.shake}
-              className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
-            >
-              {round.status === 'revealed'
-                ? round.equation.answer
-                : round.typed === ''
-                  ? '?'
-                  : round.typed}
-            </p>
-            <NumberPad labels={labels} onDigit={onDigit} onErase={onErase} />
-          </>
-        )}
-        <div className="help-row">
-          <button
-            type="button"
-            className={round.nudge ? 'help blink' : 'help'}
-            onClick={onHint}
-          >
-            {labels.hint}
-          </button>
-          <button
-            type="button"
-            className={round.pictureUsed ? 'help' : 'help is-quiet'}
-            disabled={!round.pictureUsed || round.status !== 'answering'}
-            onClick={onReveal}
-          >
-            {labels.show}
-          </button>
+          <p className={feedbackClass} aria-live="polite">
+            {feedback}
+          </p>
+          {round.nudge ? <p className="nudge">{labels.tryHint}</p> : null}
+          {round.mode === 'choices' ? (
+            <ChoiceButtons
+              choices={round.choices}
+              selected={round.selected}
+              faded={round.faded}
+              marked={
+                round.status === 'revealed' ? round.equation.answer : null
+              }
+              locked={ready}
+              onSelect={onSelect}
+            />
+          ) : (
+            <>
+              <p
+                key={round.shake}
+                className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
+              >
+                {round.status === 'revealed'
+                  ? round.equation.answer
+                  : round.typed === ''
+                    ? '?'
+                    : round.typed}
+              </p>
+              <NumberPad
+                labels={labels}
+                locked={ready}
+                onDigit={onDigit}
+                onErase={onErase}
+              />
+            </>
+          )}
         </div>
-        <button
-          key={round.shake}
-          type="button"
-          className={round.feedback === 'empty' ? 'primary shake' : 'primary'}
-          onClick={ready ? onNext : onCheck}
-        >
-          {ready ? labels.next : labels.check}
-        </button>
-        {settings.length === 'free' ? (
-          <button type="button" className="stop" onClick={onStop}>
-            {labels.stop}
+        <div className="play-dock">
+          <div className="help-row">
+            <button type="button" className={hintClass} onClick={onHint}>
+              {labels.hint}
+            </button>
+            <button
+              type="button"
+              className={round.pictureUsed ? 'help' : 'help is-quiet'}
+              disabled={!round.pictureUsed || round.status !== 'answering'}
+              onClick={onReveal}
+            >
+              {labels.show}
+            </button>
+          </div>
+          <button
+            type="button"
+            className="primary"
+            onClick={ready ? onNext : onCheck}
+          >
+            <span
+              key={round.shake}
+              className={round.feedback === 'empty' ? 'shake' : undefined}
+            >
+              {ready ? labels.next : labels.check}
+            </span>
           </button>
-        ) : null}
+          {settings.length === 'free' ? (
+            <button type="button" className="stop" onClick={onStop}>
+              {labels.stop}
+            </button>
+          ) : null}
+        </div>
       </div>
     </main>
   );
