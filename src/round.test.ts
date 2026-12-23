@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { checkAnswer, nextProblem, selectChoice, startRound } from './round';
+import { defaultSettings, type Settings } from './types';
+
+const fixed: Settings = { ...defaultSettings, length: 5 };
+
+describe('four choices in a round', () => {
+  it('does not check until the child presses the answer button', () => {
+    const round = startRound(fixed, () => 0);
+    const selected = selectChoice(round, round.equation.answer);
+    expect(selected.status).toBe('answering');
+    expect(selected.feedback).toBe('none');
+  });
+
+  it('shakes and stays put when nothing is selected', () => {
+    const round = startRound(fixed, () => 0);
+    const checked = checkAnswer(round);
+    expect(checked.feedback).toBe('empty');
+    expect(checked.shake).toBe(1);
+    expect(checked.equation).toEqual(round.equation);
+    expect(checked.faded).toEqual([]);
+  });
+
+  it('keeps the same problem and fades a wrong choice', () => {
+    const round = startRound(fixed, () => 0);
+    const wrong = round.choices.find(
+      (choice) => choice !== round.equation.answer,
+    );
+    expect(wrong).toBeTypeOf('number');
+    const checked = checkAnswer(selectChoice(round, wrong ?? 0));
+    expect(checked.equation).toEqual(round.equation);
+    expect(checked.choices).toEqual(round.choices);
+    expect(checked.status).toBe('answering');
+    expect(checked.feedback).toBe('wrong');
+    expect(checked.faded).toEqual([wrong]);
+    expect(selectChoice(checked, wrong ?? 0).selected).toBeNull();
+  });
+
+  it('accepts the right choice and moves on with Next', () => {
+    let round = startRound(fixed, () => 0);
+    round = checkAnswer(selectChoice(round, round.equation.answer));
+    expect(round.status).toBe('correct');
+    expect(round.feedback).toBe('correct');
+    expect(round.outcomes[0]).toBe('correct');
+    const moved = nextProblem(round, fixed, () => 0.2);
+    expect(moved.finished).toBe(false);
+    expect(moved.index).toBe(1);
+    expect(moved.status).toBe('answering');
+    expect(moved.outcomes[0]).toBe('correct');
+  });
+
+  it('opens the end after the last question', () => {
+    let round = startRound(fixed, () => 0);
+    for (let step = 0; step < 5; step += 1) {
+      round = checkAnswer(selectChoice(round, round.equation.answer));
+      round = nextProblem(round, fixed, () => 0.3);
+    }
+    expect(round.finished).toBe(true);
+  });
+});

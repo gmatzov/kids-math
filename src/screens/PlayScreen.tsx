@@ -1,31 +1,38 @@
-import { useState } from 'react';
+import ChoiceButtons from '../components/ChoiceButtons';
 import Equation from '../components/Equation';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
 import { progressText } from '../progress';
-import type { Equation as Problem, Settings } from '../types';
+import type { RoundState } from '../round';
+import type { Settings } from '../types';
 
 type PlayScreenProps = {
   settings: Settings;
   labels: Copy;
-  equation: Problem;
-  index: number;
+  round: RoundState;
   onHome: () => void;
   onToggleSound: () => void;
   onStop: () => void;
+  onSelect: (value: number) => void;
+  onCheck: () => void;
+  onNext: () => void;
 };
 
 export default function PlayScreen({
   settings,
   labels,
-  equation,
-  index,
+  round,
   onHome,
   onToggleSound,
   onStop,
+  onSelect,
+  onCheck,
+  onNext,
 }: PlayScreenProps) {
-  const [shake, setShake] = useState(false);
-  const stars = settings.length === 'free' ? 0 : settings.length;
+  const ready = round.status === 'correct';
+  let feedback = '';
+  if (round.feedback === 'correct') feedback = labels.wellDone;
+  if (round.feedback === 'wrong') feedback = labels.tryAgain;
 
   return (
     <main className="page">
@@ -41,25 +48,39 @@ export default function PlayScreen({
           />
         </div>
         <p className="progress">
-          {progressText(labels, settings.length, index)}
+          {progressText(labels, settings.length, round.index)}
         </p>
-        {stars > 0 ? (
+        {round.total !== null ? (
           <div className="stars" aria-hidden="true">
-            {Array.from({ length: stars }, (_, star) => (
-              <span key={star} className="star">
-                ☆
+            {round.outcomes.map((outcome, star) => (
+              <span
+                key={star}
+                className={outcome === 'correct' ? 'star is-full' : 'star'}
+              >
+                {outcome === 'correct' ? '★' : '☆'}
               </span>
             ))}
           </div>
         ) : null}
-        <Equation equation={equation} />
+        <Equation equation={round.equation} />
+        <p className="feedback" aria-live="polite">
+          {feedback}
+        </p>
+        {settings.answerMode === 'choices' ? (
+          <ChoiceButtons
+            choices={round.choices}
+            selected={round.selected}
+            faded={round.faded}
+            onSelect={onSelect}
+          />
+        ) : null}
         <button
+          key={round.shake}
           type="button"
-          className={shake ? 'primary shake' : 'primary'}
-          onAnimationEnd={() => setShake(false)}
-          onClick={() => setShake(true)}
+          className={round.feedback === 'empty' ? 'primary shake' : 'primary'}
+          onClick={ready ? onNext : onCheck}
         >
-          {labels.check}
+          {ready ? labels.next : labels.check}
         </button>
         {settings.length === 'free' ? (
           <button type="button" className="stop" onClick={onStop}>

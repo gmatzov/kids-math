@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react';
 import LanguageFlag from './components/LanguageFlag';
-import { generateProblem } from './generate';
 import type { Copy } from './i18n';
 import { text } from './i18n';
+import {
+  checkAnswer,
+  nextProblem,
+  selectChoice,
+  startRound,
+  type RoundState,
+} from './round';
 import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
+import { playCheer } from './sound';
 import { loadSettings, saveSettings } from './storage';
-import type { Equation, Settings } from './types';
-
-type Screen = 'home' | 'play' | 'done';
+import type { Settings } from './types';
 
 function DoneScreen({ labels, onHome }: { labels: Copy; onHome: () => void }) {
   return (
@@ -25,8 +30,7 @@ function DoneScreen({ labels, onHome }: { labels: Copy; onHome: () => void }) {
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
-  const [screen, setScreen] = useState<Screen>('home');
-  const [equation, setEquation] = useState<Equation | null>(null);
+  const [round, setRound] = useState<RoundState | null>(null);
   const labels = text(settings.language);
 
   useEffect(() => {
@@ -37,9 +41,10 @@ export default function App() {
   }, [labels.title, settings]);
 
   function goHome() {
-    setScreen('home');
-    setEquation(null);
+    setRound(null);
   }
+
+  const screen = round?.finished ? 'done' : round ? 'play' : 'home';
 
   return (
     <>
@@ -53,28 +58,31 @@ export default function App() {
           })
         }
       />
-      {screen === 'home' || !equation ? (
+      {screen === 'home' ? (
         <HomeScreen
           settings={settings}
           labels={labels}
           onChange={setSettings}
-          onStart={() => {
-            setEquation(generateProblem(settings.range, settings.operation));
-            setScreen('play');
-          }}
+          onStart={() => setRound(startRound(settings))}
         />
       ) : null}
-      {screen === 'play' && equation ? (
+      {screen === 'play' && round ? (
         <PlayScreen
           settings={settings}
           labels={labels}
-          equation={equation}
-          index={0}
+          round={round}
           onHome={goHome}
           onToggleSound={() =>
             setSettings({ ...settings, sound: !settings.sound })
           }
-          onStop={() => setScreen('done')}
+          onStop={() => setRound({ ...round, finished: true })}
+          onSelect={(value) => setRound(selectChoice(round, value))}
+          onCheck={() => {
+            const next = checkAnswer(round);
+            if (next.feedback === 'correct' && settings.sound) playCheer();
+            setRound(next);
+          }}
+          onNext={() => setRound(nextProblem(round, settings))}
         />
       ) : null}
       {screen === 'done' ? (
