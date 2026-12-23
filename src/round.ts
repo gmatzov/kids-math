@@ -1,6 +1,7 @@
 import { buildChoices } from './choices';
 import { generateProblem } from './generate';
-import type { Equation, Settings } from './types';
+import { applyDigit, eraseDigit, typedNumber } from './typing';
+import type { AnswerMode, Equation, Settings } from './types';
 
 export type Outcome = 'open' | 'correct';
 
@@ -18,6 +19,8 @@ export type RoundState = {
   outcomes: Outcome[];
   finished: boolean;
   shake: number;
+  mode: AnswerMode;
+  typed: string;
 };
 
 export function startRound(
@@ -41,7 +44,27 @@ export function startRound(
     outcomes: total === null ? [] : Array.from({ length: total }, () => 'open'),
     finished: false,
     shake: 0,
+    mode: settings.answerMode,
+    typed: '',
   };
+}
+
+export function pressDigit(
+  state: RoundState,
+  digit: string,
+  cap: number,
+): RoundState {
+  if (state.status !== 'answering' || state.mode !== 'type') return state;
+  return {
+    ...state,
+    typed: applyDigit(state.typed, digit, cap),
+    feedback: 'none',
+  };
+}
+
+export function pressErase(state: RoundState): RoundState {
+  if (state.status !== 'answering' || state.mode !== 'type') return state;
+  return { ...state, typed: eraseDigit(state.typed), feedback: 'none' };
 }
 
 export function selectChoice(state: RoundState, value: number): RoundState {
@@ -50,21 +73,28 @@ export function selectChoice(state: RoundState, value: number): RoundState {
   return { ...state, selected: value, feedback: 'none' };
 }
 
+function markCorrect(state: RoundState): RoundState {
+  const outcomes = state.outcomes.slice();
+  if (outcomes.length > 0) outcomes[state.index] = 'correct';
+  return { ...state, status: 'correct', feedback: 'correct', outcomes };
+}
+
 export function checkAnswer(state: RoundState): RoundState {
   if (state.status !== 'answering') return state;
-  if (state.selected === null)
+  const given =
+    state.mode === 'type' ? typedNumber(state.typed) : state.selected;
+  if (given === null)
     return { ...state, feedback: 'empty', shake: state.shake + 1 };
-  if (state.selected === state.equation.answer) {
-    const outcomes = state.outcomes.slice();
-    if (outcomes.length > 0) outcomes[state.index] = 'correct';
-    return { ...state, status: 'correct', feedback: 'correct', outcomes };
+  if (given === state.equation.answer) return markCorrect(state);
+  if (state.mode === 'choices') {
+    return {
+      ...state,
+      faded: [...state.faded, state.selected ?? given],
+      selected: null,
+      feedback: 'wrong',
+    };
   }
-  return {
-    ...state,
-    faded: [...state.faded, state.selected],
-    selected: null,
-    feedback: 'wrong',
-  };
+  return { ...state, feedback: 'wrong', shake: state.shake + 1 };
 }
 
 export function nextProblem(
@@ -93,6 +123,7 @@ export function nextProblem(
     index: nextIndex,
     selected: null,
     faded: [],
+    typed: '',
     status: 'answering',
     feedback: 'none',
   };

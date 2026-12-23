@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import ChoiceButtons from '../components/ChoiceButtons';
 import Equation from '../components/Equation';
+import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
 import { progressText } from '../progress';
@@ -14,6 +16,8 @@ type PlayScreenProps = {
   onToggleSound: () => void;
   onStop: () => void;
   onSelect: (value: number) => void;
+  onDigit: (digit: string) => void;
+  onErase: () => void;
   onCheck: () => void;
   onNext: () => void;
 };
@@ -26,10 +30,25 @@ export default function PlayScreen({
   onToggleSound,
   onStop,
   onSelect,
+  onDigit,
+  onErase,
   onCheck,
   onNext,
 }: PlayScreenProps) {
   const ready = round.status === 'correct';
+
+  useEffect(() => {
+    if (round.mode !== 'type' || ready) return;
+    function onKey(event: KeyboardEvent) {
+      if (/^[0-9]$/.test(event.key)) onDigit(event.key);
+      if (event.key === 'Backspace') {
+        event.preventDefault();
+        onErase();
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onDigit, onErase, ready, round.mode]);
   let feedback = '';
   if (round.feedback === 'correct') feedback = labels.wellDone;
   if (round.feedback === 'wrong') feedback = labels.tryAgain;
@@ -66,14 +85,24 @@ export default function PlayScreen({
         <p className="feedback" aria-live="polite">
           {feedback}
         </p>
-        {settings.answerMode === 'choices' ? (
+        {round.mode === 'choices' ? (
           <ChoiceButtons
             choices={round.choices}
             selected={round.selected}
             faded={round.faded}
             onSelect={onSelect}
           />
-        ) : null}
+        ) : (
+          <>
+            <p
+              key={round.shake}
+              className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
+            >
+              {round.typed === '' ? '?' : round.typed}
+            </p>
+            <NumberPad labels={labels} onDigit={onDigit} onErase={onErase} />
+          </>
+        )}
         <button
           key={round.shake}
           type="button"

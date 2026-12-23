@@ -5,10 +5,13 @@ import { text } from './i18n';
 import {
   checkAnswer,
   nextProblem,
+  pressDigit,
+  pressErase,
   selectChoice,
   startRound,
   type RoundState,
 } from './round';
+import { digitCap } from './typing';
 import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
 import { playCheer } from './sound';
@@ -77,6 +80,10 @@ export default function App() {
           }
           onStop={() => setRound({ ...round, finished: true })}
           onSelect={(value) => setRound(selectChoice(round, value))}
+          onDigit={(digit) =>
+            setRound(pressDigit(round, digit, digitCap(settings.range)))
+          }
+          onErase={() => setRound(pressErase(round))}
           onCheck={() => {
             const next = checkAnswer(round);
             if (next.feedback === 'correct' && settings.sound) playCheer();

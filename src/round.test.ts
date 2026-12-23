@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, nextProblem, selectChoice, startRound } from './round';
+import {
+  checkAnswer,
+  nextProblem,
+  pressDigit,
+  pressErase,
+  selectChoice,
+  startRound,
+} from './round';
 import { defaultSettings, type Settings } from './types';
 
 const fixed: Settings = { ...defaultSettings, length: 5 };
@@ -47,6 +54,23 @@ describe('four choices in a round', () => {
     expect(moved.index).toBe(1);
     expect(moved.status).toBe('answering');
     expect(moved.outcomes[0]).toBe('correct');
+  });
+
+  it('checks a typed whole number and leaves a miss on the screen', () => {
+    const typing = { ...defaultSettings, answerMode: 'type' as const };
+    let round = startRound(typing, () => 0);
+    expect(round.equation.answer).toBe(0);
+    round = checkAnswer(round);
+    expect(round.feedback).toBe('empty');
+    round = pressDigit(round, '1', 2);
+    round = checkAnswer(round);
+    expect(round.feedback).toBe('wrong');
+    expect(round.typed).toBe('1');
+    expect(round.equation.answer).toBe(0);
+    round = pressErase(round);
+    round = pressDigit(round, '0', 2);
+    round = checkAnswer(round);
+    expect(round.status).toBe('correct');
   });
 
   it('opens the end after the last question', () => {

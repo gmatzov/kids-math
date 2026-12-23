@@ -219,6 +219,34 @@ button:focus-visible {
   opacity: 0.4;
 }
 
+.typed {
+  direction: ltr;
+  unicode-bidi: isolate;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  direction: ltr;
+}
+
+.key {
+  min-height: 80px;
+  border-radius: 18px;
+  border: 3px solid #e6d3c2;
+  background: #fffaf2;
+  font-size: 1.8rem;
+}
+
+.erase {
+  grid-column: span 2;
+}
+
 .primary,
 .stop {
   min-height: 80px;
@@ -264,5 +292,36 @@ button:focus-visible {
 @media (min-width: 1024px) {
   .column {
     width: 480px;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 900px) {
+  .page {
+    padding: 52px 16px 8px;
+  }
+
+  .column {
+    gap: 6px;
+  }
+
+  .equation {
+    font-size: 2.4rem;
+  }
+
+  .typed {
+    font-size: 1.8rem;
+  }
+
+  .key,
+  .primary,
+  .stop,
+  .choice {
+    min-height: 52px;
+  }
+
+  .back,
+  .speaker {
+    min-height: 44px;
+    height: 44px;
   }
 }
