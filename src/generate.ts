@@ -15,12 +15,13 @@ function whole(rng: () => number, max: number) {
 }
 
 function oneProblem(range: RangeLimit, op: Op, rng: () => number): Equation {
+  const belowCap = range - 1;
   if (op === 'add') {
-    const a = whole(rng, range);
-    const b = whole(rng, range);
+    const a = whole(rng, belowCap);
+    const b = whole(rng, Math.min(belowCap, range - a));
     return { a, b, op, answer: a + b };
   }
-  const a = whole(rng, range);
+  const a = whole(rng, belowCap);
   const b = whole(rng, a);
   return { a, b, op, answer: a - b };
 }

@@ -22,11 +22,27 @@ function mulberry32(seed: number) {
 }
 
 describe('generateProblem', () => {
-  it('keeps both addition numbers inside the range, including the ends', () => {
+  it('keeps addition inside the cap, including zero and the cap as a sum', () => {
     const low = generateProblem(10, 'add', from([0, 0]));
     const high = generateProblem(10, 'add', from([0.999, 0.999]));
     expect(low).toEqual({ a: 0, b: 0, op: 'add', answer: 0 });
-    expect(high).toEqual({ a: 10, b: 10, op: 'add', answer: 20 });
+    expect(high).toEqual({ a: 9, b: 1, op: 'add', answer: 10 });
+  });
+
+  it('never adds past the cap', () => {
+    const ranges: RangeLimit[] = [10, 100, 1000];
+    for (const range of ranges) {
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const problem = generateProblem(range, 'add', mulberry32(seed));
+        expect(problem.a).toBeGreaterThanOrEqual(0);
+        expect(problem.b).toBeGreaterThanOrEqual(0);
+        expect(problem.a).toBeLessThan(range);
+        expect(problem.b).toBeLessThan(range);
+        expect(problem.answer).toBe(problem.a + problem.b);
+        expect(problem.answer).toBeGreaterThanOrEqual(0);
+        expect(problem.answer).toBeLessThanOrEqual(range);
+      }
+    }
   });
 
   it('never subtracts past zero', () => {
@@ -35,11 +51,12 @@ describe('generateProblem', () => {
       for (let seed = 1; seed <= 40; seed += 1) {
         const problem = generateProblem(range, 'subtract', mulberry32(seed));
         expect(problem.a).toBeGreaterThanOrEqual(0);
-        expect(problem.a).toBeLessThanOrEqual(range);
+        expect(problem.a).toBeLessThan(range);
         expect(problem.b).toBeGreaterThanOrEqual(0);
         expect(problem.b).toBeLessThanOrEqual(problem.a);
         expect(problem.answer).toBe(problem.a - problem.b);
         expect(problem.answer).toBeGreaterThanOrEqual(0);
+        expect(problem.answer).toBeLessThanOrEqual(range);
       }
     }
   });
@@ -84,8 +101,10 @@ describe('generateProblem', () => {
         const problem = generateProblem(range, 'both', mulberry32(seed));
         expect(problem.a).toBeGreaterThanOrEqual(0);
         expect(problem.b).toBeGreaterThanOrEqual(0);
-        expect(problem.a).toBeLessThanOrEqual(range);
-        expect(problem.b).toBeLessThanOrEqual(range);
+        expect(problem.a).toBeLessThan(range);
+        expect(problem.b).toBeLessThan(range);
+        expect(problem.answer).toBeGreaterThanOrEqual(0);
+        expect(problem.answer).toBeLessThanOrEqual(range);
         if (problem.op === 'subtract')
           expect(problem.b).toBeLessThanOrEqual(problem.a);
       }
