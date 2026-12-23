@@ -144,8 +144,8 @@ export default function HintVisual({
           </div>
         ))}
       </div>
-      {notes.map((note) => (
-        <p key={note} className="place-note">
+      {notes.map((note, index) => (
+        <p key={`${index}:${note}`} className="place-note">
           {note}
         </p>
       ))}
