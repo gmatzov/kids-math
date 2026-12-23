@@ -1,0 +1,51 @@
+import {
+  answerModes,
+  defaultSettings,
+  operations,
+  rangeLimits,
+  roundLengths,
+  type Settings,
+} from './types';
+import { languages, type Language } from './i18n';
+
+const storageKey = 'kids-math-settings';
+
+function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
+  return allowed.some((item) => item === value) ? (value as T) : fallback;
+}
+
+export function normalizeSettings(value: unknown): Settings {
+  const record =
+    value && typeof value === 'object' ? (value as Partial<Settings>) : {};
+  return {
+    range: oneOf(record.range, rangeLimits, defaultSettings.range),
+    operation: oneOf(record.operation, operations, defaultSettings.operation),
+    answerMode: oneOf(
+      record.answerMode,
+      answerModes,
+      defaultSettings.answerMode,
+    ),
+    length: oneOf(record.length, roundLengths, defaultSettings.length),
+    language: oneOf<Language>(
+      record.language,
+      languages,
+      defaultSettings.language,
+    ),
+    sound:
+      typeof record.sound === 'boolean' ? record.sound : defaultSettings.sound,
+  };
+}
+
+export function loadSettings(): Settings {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return defaultSettings;
+    return normalizeSettings(JSON.parse(raw));
+  } catch {
+    return defaultSettings;
+  }
+}
+
+export function saveSettings(settings: Settings) {
+  localStorage.setItem(storageKey, JSON.stringify(settings));
+}

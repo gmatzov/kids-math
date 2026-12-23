@@ -1,14 +1,26 @@
-import { defaultLanguage, text } from './i18n';
+import { useEffect, useState } from 'react';
+import { text } from './i18n';
+import HomeScreen from './screens/HomeScreen';
+import { loadSettings, saveSettings } from './storage';
+import type { Settings } from './types';
 
 export default function App() {
-  const labels = text(defaultLanguage);
+  const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const labels = text(settings.language);
+
+  useEffect(() => {
+    document.documentElement.lang = settings.language;
+    document.documentElement.dir = settings.language === 'he' ? 'rtl' : 'ltr';
+    document.title = labels.title;
+    saveSettings(settings);
+  }, [labels.title, settings]);
 
   return (
-    <main className="page">
-      <div className="column">
-        <h1>{labels.title}</h1>
-        <p className="nums">6 + 3 = ?</p>
-      </div>
-    </main>
+    <HomeScreen
+      settings={settings}
+      labels={labels}
+      onChange={setSettings}
+      onStart={() => undefined}
+    />
   );
 }
