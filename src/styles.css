@@ -142,13 +142,88 @@ button:focus-visible {
   height: 100%;
 }
 
-.nums {
+.nums,
+.equation {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: center;
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-size: clamp(2.75rem, 9vw, 4.75rem);
   font-variant-numeric: tabular-nums;
   margin: 0;
+}
+
+.play-tools {
+  display: flex;
+  direction: ltr;
+  gap: 8px;
+}
+
+.back {
+  min-height: 64px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 3px solid #e6d3c2;
+  background: #fffaf2;
+}
+
+.progress {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.star {
+  color: #d8c4b4;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.primary,
+.stop {
+  min-height: 80px;
+  width: 100%;
+  border-radius: 18px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.primary {
+  border: 4px solid #c45d45;
+  background: #e07a5f;
+  color: #fffaf2;
+}
+
+.stop {
+  border: 3px solid #3d2c29;
+  background: #fffaf2;
+}
+
+.shake {
+  animation: shake 0.4s linear;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
 }
 
 @media (min-width: 1024px) {
