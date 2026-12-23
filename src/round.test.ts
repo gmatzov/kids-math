@@ -4,6 +4,7 @@ import {
   nextProblem,
   pressDigit,
   pressErase,
+  revealAnswer,
   selectChoice,
   startRound,
   toggleHint,
@@ -107,6 +108,25 @@ describe('four choices in a round', () => {
     round = checkAnswer(selectChoice(round, round.equation.answer));
     expect(round.summary.correct).toBe(1);
     expect(round.summary.pictureHints).toBe(1);
+  });
+
+  it('shows the answer only after the picture, and does not count it clean', () => {
+    let round = startRound(fixed, () => 0);
+    expect(revealAnswer(round)).toBe(round);
+    round = toggleHint(round);
+    round = revealAnswer(round);
+    expect(round.status).toBe('revealed');
+    expect(round.summary).toMatchObject({
+      correct: 0,
+      pictureHints: 1,
+      revealed: 1,
+      entered: 1,
+    });
+    expect(round.outcomes[0]).toBe('open');
+    expect(revealAnswer(round).summary.revealed).toBe(1);
+    const moved = nextProblem(round, fixed, () => 0.4);
+    expect(moved.index).toBe(1);
+    expect(moved.outcomes[0]).toBe('open');
   });
 
   it('opens the end after the last question', () => {

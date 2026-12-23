@@ -4,6 +4,7 @@ import {
   freshSummary,
   recordAnswer,
   recordPicture,
+  recordReveal,
   type Summary,
 } from './score';
 import { applyDigit, eraseDigit, typedNumber } from './typing';
@@ -11,7 +12,7 @@ import type { AnswerMode, Equation, Settings } from './types';
 
 export type Outcome = 'open' | 'correct';
 
-export type Feedback = 'none' | 'empty' | 'wrong' | 'correct';
+export type Feedback = 'none' | 'empty' | 'wrong' | 'correct' | 'revealed';
 
 export type RoundState = {
   equation: Equation;
@@ -20,7 +21,7 @@ export type RoundState = {
   total: number | null;
   selected: number | null;
   faded: number[];
-  status: 'answering' | 'correct';
+  status: 'answering' | 'correct' | 'revealed';
   feedback: Feedback;
   outcomes: Outcome[];
   finished: boolean;
@@ -97,6 +98,17 @@ export function pressErase(state: RoundState): RoundState {
   return { ...state, typed: eraseDigit(state.typed), feedback: 'none' };
 }
 
+export function revealAnswer(state: RoundState): RoundState {
+  if (!state.pictureUsed || state.status !== 'answering') return state;
+  return {
+    ...state,
+    status: 'revealed',
+    feedback: 'revealed',
+    entered: true,
+    summary: recordReveal(state.summary, state.entered, false),
+  };
+}
+
 export function selectChoice(state: RoundState, value: number): RoundState {
   if (state.status !== 'answering' || state.faded.includes(value)) return state;
   if (!state.choices.includes(value)) return state;
@@ -147,7 +159,7 @@ export function nextProblem(
   settings: Settings,
   rng: () => number = Math.random,
 ): RoundState {
-  if (state.status !== 'correct') return state;
+  if (state.status === 'answering') return state;
   const nextIndex = state.index + 1;
   if (state.total !== null && nextIndex >= state.total) {
     return { ...state, finished: true };

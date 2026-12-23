@@ -353,8 +353,13 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.choice[aria-pressed='true'] {
+.choice[aria-pressed='true'],
+.choice.is-marked {
   border: 4px solid #3d2c29;
+}
+
+.choice.is-marked {
+  border-color: #6a994e;
 }
 
 .choice:disabled {

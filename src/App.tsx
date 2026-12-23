@@ -8,6 +8,7 @@ import {
   pressDigit,
   pressErase,
   selectChoice,
+  revealAnswer,
   startRound,
   toggleHint,
   type RoundState,
@@ -86,6 +87,7 @@ export default function App() {
           }
           onErase={() => setRound(pressErase(round))}
           onHint={() => setRound(toggleHint(round))}
+          onReveal={() => setRound(revealAnswer(round))}
           onCheck={() => {
             const next = checkAnswer(round);
             if (next.feedback === 'correct' && settings.sound) playCheer();

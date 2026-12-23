@@ -20,6 +20,7 @@ type PlayScreenProps = {
   onDigit: (digit: string) => void;
   onErase: () => void;
   onHint: () => void;
+  onReveal: () => void;
   onCheck: () => void;
   onNext: () => void;
 };
@@ -35,10 +36,11 @@ export default function PlayScreen({
   onDigit,
   onErase,
   onHint,
+  onReveal,
   onCheck,
   onNext,
 }: PlayScreenProps) {
-  const ready = round.status === 'correct';
+  const ready = round.status === 'correct' || round.status === 'revealed';
 
   useEffect(() => {
     if (round.mode !== 'type' || ready) return;
@@ -55,6 +57,7 @@ export default function PlayScreen({
   let feedback = '';
   if (round.feedback === 'correct') feedback = labels.wellDone;
   if (round.feedback === 'wrong') feedback = labels.tryAgain;
+  if (round.feedback === 'revealed') feedback = labels.hereIsTheAnswer;
 
   return (
     <main className="page">
@@ -84,7 +87,10 @@ export default function PlayScreen({
             ))}
           </div>
         ) : null}
-        <Equation equation={round.equation} />
+        <Equation
+          equation={round.equation}
+          reveal={round.status === 'revealed'}
+        />
         {round.hintOpen ? (
           <HintVisual
             equation={round.equation}
@@ -101,6 +107,7 @@ export default function PlayScreen({
             choices={round.choices}
             selected={round.selected}
             faded={round.faded}
+            marked={round.status === 'revealed' ? round.equation.answer : null}
             onSelect={onSelect}
           />
         ) : (
@@ -109,7 +116,11 @@ export default function PlayScreen({
               key={round.shake}
               className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
             >
-              {round.typed === '' ? '?' : round.typed}
+              {round.status === 'revealed'
+                ? round.equation.answer
+                : round.typed === ''
+                  ? '?'
+                  : round.typed}
             </p>
             <NumberPad labels={labels} onDigit={onDigit} onErase={onErase} />
           </>
@@ -122,7 +133,12 @@ export default function PlayScreen({
           >
             {labels.hint}
           </button>
-          <button type="button" className="help is-quiet" disabled>
+          <button
+            type="button"
+            className={round.pictureUsed ? 'help' : 'help is-quiet'}
+            disabled={!round.pictureUsed || round.status !== 'answering'}
+            onClick={onReveal}
+          >
             {labels.show}
           </button>
         </div>

@@ -2,6 +2,7 @@ type ChoiceButtonsProps = {
   choices: number[];
   selected: number | null;
   faded: number[];
+  marked: number | null;
   onSelect: (value: number) => void;
 };
 
@@ -9,6 +10,7 @@ export default function ChoiceButtons({
   choices,
   selected,
   faded,
+  marked,
   onSelect,
 }: ChoiceButtonsProps) {
   return (
@@ -17,12 +19,12 @@ export default function ChoiceButtons({
         <button
           key={choice}
           type="button"
-          className="choice"
+          className={choice === marked ? 'choice is-marked' : 'choice'}
           aria-pressed={choice === selected}
           disabled={faded.includes(choice)}
           onClick={() => onSelect(choice)}
         >
-          {choice}
+          {choice === marked ? `✓ ${choice}` : choice}
         </button>
       ))}
     </div>
