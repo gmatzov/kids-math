@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
 import HintVisual from '../components/HintVisual';
 import Equation from '../components/Equation';
@@ -41,6 +42,22 @@ export default function PlayScreen({
   onNext,
 }: PlayScreenProps) {
   const ready = round.status === 'correct' || round.status === 'revealed';
+  const [cheer, setCheer] = useState({ index: -1, on: false });
+  if (round.feedback === 'correct' && cheer.index !== round.index) {
+    setCheer({ index: round.index, on: true });
+  }
+  if (round.feedback !== 'correct' && cheer.on) {
+    setCheer({ index: round.index, on: false });
+  }
+
+  useEffect(() => {
+    if (!cheer.on) return;
+    const timer = window.setTimeout(
+      () => setCheer((current) => ({ ...current, on: false })),
+      1200,
+    );
+    return () => window.clearTimeout(timer);
+  }, [cheer.on, cheer.index]);
 
   useEffect(() => {
     if (round.mode !== 'type' || ready) return;
@@ -61,7 +78,13 @@ export default function PlayScreen({
 
   return (
     <main className="page">
-      <div className="column">
+      <div
+        className={
+          round.mode === 'type'
+            ? 'column play-column is-typing'
+            : 'column play-column'
+        }
+      >
         <div className="play-tools">
           <button type="button" className="back" onClick={onHome}>
             {labels.home}
@@ -72,6 +95,7 @@ export default function PlayScreen({
             onToggle={onToggleSound}
           />
         </div>
+        <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
         <p className="progress">
           {progressText(labels, settings.length, round.index)}
         </p>

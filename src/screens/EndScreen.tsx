@@ -1,6 +1,7 @@
+import Buddy from '../components/Buddy';
 import ScoreSummary from '../components/ScoreSummary';
 import type { Copy } from '../i18n';
-import type { Summary } from '../score';
+import { allClean, type Summary } from '../score';
 
 type EndScreenProps = {
   labels: Copy;
@@ -18,6 +19,7 @@ export default function EndScreen({
   return (
     <main className="page">
       <div className="column">
+        <Buddy name={allClean(summary) ? 'bird' : 'rabbit'} />
         <h1>{labels.allDone}</h1>
         <ScoreSummary labels={labels} summary={summary} />
         <p className="fun">{labels.fun}</p>

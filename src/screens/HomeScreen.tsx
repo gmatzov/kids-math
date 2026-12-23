@@ -1,3 +1,4 @@
+import Buddy from '../components/Buddy';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
 import type { Settings } from '../types';
@@ -66,6 +67,7 @@ export default function HomeScreen({
     <main className="page">
       <div className="column">
         <h1>{labels.title}</h1>
+        <Buddy name="capybara" />
         <button type="button" className="go" onClick={onStart}>
           {labels.go}
         </button>

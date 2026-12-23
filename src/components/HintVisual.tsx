@@ -122,22 +122,32 @@ export default function HintVisual({
     { key: 'ones', label: labels.ones, place: picture.ones },
   ];
 
+  const notes = columns
+    .map((column) =>
+      noteText(
+        column.place.note,
+        column.place.top,
+        column.place.bottom,
+        labels,
+      ),
+    )
+    .filter((note) => note !== '');
+
   return (
-    <div className="hint-panel places">
-      {columns.map((column) => (
-        <div key={column.key} className="place">
-          <span className="place-name">{column.label}</span>
-          <span className="place-digit">{column.place.top}</span>
-          <span className="place-digit">{column.place.bottom}</span>
-          <span className="place-note">
-            {noteText(
-              column.place.note,
-              column.place.top,
-              column.place.bottom,
-              labels,
-            )}
-          </span>
-        </div>
+    <div className="hint-panel places-wrap">
+      <div className="places">
+        {columns.map((column) => (
+          <div key={column.key} className="place">
+            <span className="place-name">{column.label}</span>
+            <span className="place-digit">{column.place.top}</span>
+            <span className="place-digit">{column.place.bottom}</span>
+          </div>
+        ))}
+      </div>
+      {notes.map((note) => (
+        <p key={note} className="place-note">
+          {note}
+        </p>
       ))}
     </div>
   );

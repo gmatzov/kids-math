@@ -27,7 +27,7 @@ button {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 64px 16px 20px;
+  padding: 48px 16px 16px;
 }
 
 .column {
@@ -39,6 +39,10 @@ button {
   container-type: inline-size;
 }
 
+.play-column {
+  gap: 8px;
+}
+
 h1 {
   margin: 0;
   text-align: center;
@@ -48,6 +52,17 @@ h1 {
 button:focus-visible {
   outline: 3px solid #6a994e;
   outline-offset: 3px;
+}
+
+.buddy {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.buddy.is-small {
+  width: 48px;
 }
 
 .go {
@@ -252,9 +267,9 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 6px;
   direction: ltr;
-  padding: 12px;
+  padding: 6px;
   border: 3px solid #e6d3c2;
   border-radius: 18px;
   background: #fffaf2;
@@ -269,14 +284,14 @@ button:focus-visible {
 .rod-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  max-width: 220px;
+  gap: 4px;
+  max-width: 210px;
 }
 
 .ball,
 .dot {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   display: inline-block;
 }
@@ -292,8 +307,8 @@ button:focus-visible {
 }
 
 .rod {
-  width: 16px;
-  height: 52px;
+  width: 14px;
+  height: 36px;
   border-radius: 8px;
   display: inline-block;
 }
@@ -330,6 +345,12 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.places-wrap {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
 .places {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -348,12 +369,13 @@ button:focus-visible {
 }
 
 .place-digit {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-variant-numeric: tabular-nums;
 }
 
 .place-note {
-  min-height: 2.6em;
+  margin: 0;
+  min-height: 0;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -474,6 +496,34 @@ button:focus-visible {
   }
 }
 
+@media (max-height: 860px) and (min-height: 781px) and (min-width: 900px) {
+  .hint-panel {
+    max-height: 100px;
+    overflow: auto;
+  }
+}
+
+@media (max-height: 860px) and (min-width: 900px) {
+  .play-column.is-typing {
+    gap: 4px;
+  }
+
+  .play-column.is-typing .equation {
+    font-size: 2.2rem;
+  }
+
+  .play-column.is-typing .buddy.is-small {
+    width: 36px;
+  }
+
+  .play-column.is-typing .key,
+  .play-column.is-typing .primary,
+  .play-column.is-typing .help,
+  .play-column.is-typing .stop {
+    min-height: 52px;
+  }
+}
+
 @media (max-height: 780px) and (min-width: 900px) {
   .page {
     padding: 52px 16px 8px;
@@ -503,5 +553,13 @@ button:focus-visible {
   .speaker {
     min-height: 44px;
     height: 44px;
+  }
+
+  .buddy {
+    width: 72px;
+  }
+
+  .buddy.is-small {
+    width: 44px;
   }
 }
