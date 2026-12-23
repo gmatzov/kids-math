@@ -1,5 +1,11 @@
 import { buildChoices } from './choices';
 import { generateProblem } from './generate';
+import {
+  freshSummary,
+  recordAnswer,
+  recordPicture,
+  type Summary,
+} from './score';
 import { applyDigit, eraseDigit, typedNumber } from './typing';
 import type { AnswerMode, Equation, Settings } from './types';
 
@@ -21,6 +27,12 @@ export type RoundState = {
   shake: number;
   mode: AnswerMode;
   typed: string;
+  entered: boolean;
+  wrongs: number;
+  nudge: boolean;
+  hintOpen: boolean;
+  pictureUsed: boolean;
+  summary: Summary;
 };
 
 export function startRound(
@@ -46,6 +58,24 @@ export function startRound(
     shake: 0,
     mode: settings.answerMode,
     typed: '',
+    entered: false,
+    wrongs: 0,
+    nudge: false,
+    hintOpen: false,
+    pictureUsed: false,
+    summary: freshSummary,
+  };
+}
+
+export function toggleHint(state: RoundState): RoundState {
+  if (state.hintOpen) return { ...state, hintOpen: false };
+  return {
+    ...state,
+    hintOpen: true,
+    entered: true,
+    pictureUsed: true,
+    nudge: false,
+    summary: recordPicture(state.summary, state.entered, state.pictureUsed),
   };
 }
 
@@ -76,7 +106,14 @@ export function selectChoice(state: RoundState, value: number): RoundState {
 function markCorrect(state: RoundState): RoundState {
   const outcomes = state.outcomes.slice();
   if (outcomes.length > 0) outcomes[state.index] = 'correct';
-  return { ...state, status: 'correct', feedback: 'correct', outcomes };
+  return {
+    ...state,
+    status: 'correct',
+    feedback: 'correct',
+    outcomes,
+    entered: true,
+    summary: recordAnswer(state.summary, true, state.entered),
+  };
 }
 
 export function checkAnswer(state: RoundState): RoundState {
@@ -86,15 +123,23 @@ export function checkAnswer(state: RoundState): RoundState {
   if (given === null)
     return { ...state, feedback: 'empty', shake: state.shake + 1 };
   if (given === state.equation.answer) return markCorrect(state);
+  const wrongs = state.wrongs + 1;
+  const missed = {
+    ...state,
+    feedback: 'wrong' as const,
+    entered: true,
+    wrongs,
+    nudge: wrongs >= 3,
+    summary: recordAnswer(state.summary, false, state.entered),
+  };
   if (state.mode === 'choices') {
     return {
-      ...state,
+      ...missed,
       faded: [...state.faded, state.selected ?? given],
       selected: null,
-      feedback: 'wrong',
     };
   }
-  return { ...state, feedback: 'wrong', shake: state.shake + 1 };
+  return { ...missed, shake: state.shake + 1 };
 }
 
 export function nextProblem(
@@ -124,6 +169,11 @@ export function nextProblem(
     selected: null,
     faded: [],
     typed: '',
+    entered: false,
+    wrongs: 0,
+    nudge: false,
+    hintOpen: false,
+    pictureUsed: false,
     status: 'answering',
     feedback: 'none',
   };

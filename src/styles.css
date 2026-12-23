@@ -36,6 +36,7 @@ button {
   flex-direction: column;
   align-items: stretch;
   gap: 12px;
+  container-type: inline-size;
 }
 
 h1 {
@@ -147,9 +148,10 @@ button:focus-visible {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: center;
-  font-size: clamp(2.75rem, 9vw, 4.75rem);
+  font-size: clamp(2rem, 11cqi, 4.5rem);
   font-variant-numeric: tabular-nums;
   margin: 0;
+  white-space: nowrap;
 }
 
 .play-tools {
@@ -188,11 +190,151 @@ button:focus-visible {
   color: #e07a5f;
 }
 
-.feedback {
+.feedback,
+.nudge {
   min-height: 1.4em;
   margin: 0;
   text-align: center;
   font-weight: 800;
+}
+
+.help-row {
+  display: flex;
+  gap: 8px;
+}
+
+.help {
+  flex: 1;
+  min-height: 64px;
+  border-radius: 16px;
+  border: 3px solid #b8a1cf;
+  background: #fffaf2;
+  font-weight: 700;
+}
+
+.help.is-quiet {
+  opacity: 0.45;
+}
+
+.hint-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  direction: ltr;
+  padding: 12px;
+  border: 3px solid #e6d3c2;
+  border-radius: 18px;
+  background: #fffaf2;
+}
+
+.hint-sign {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.ball-group,
+.rod-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.ball,
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ball-group.coral .ball,
+.rod-group.coral .dot {
+  background: #e07a5f;
+}
+
+.ball-group.leaf .ball,
+.rod-group.leaf .dot {
+  background: #6a994e;
+}
+
+.rod {
+  width: 16px;
+  height: 52px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.rod-group.coral .rod {
+  background: #e07a5f;
+}
+
+.rod-group.leaf .rod {
+  background: #6a994e;
+}
+
+.dot.is-opened {
+  box-shadow: 0 0 0 2px #b8a1cf;
+}
+
+.is-crossed {
+  position: relative;
+  opacity: 0.55;
+}
+
+.is-crossed::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  border-top: 3px solid #3d2c29;
+}
+
+.nothing {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.place-name {
+  font-weight: 700;
+}
+
+.place-digit {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.place-note {
+  min-height: 2.6em;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.blink {
+  animation: blink 0.7s linear 1;
+}
+
+@keyframes blink {
+  50% {
+    background: #b8a1cf;
+  }
 }
 
 .choices {
@@ -284,7 +426,8 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shake {
+  .shake,
+  .blink {
     animation: none;
   }
 }
@@ -315,8 +458,9 @@ button:focus-visible {
   .key,
   .primary,
   .stop,
-  .choice {
-    min-height: 52px;
+  .choice,
+  .help {
+    min-height: 48px;
   }
 
   .back,

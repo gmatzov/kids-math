@@ -9,6 +9,7 @@ import {
   pressErase,
   selectChoice,
   startRound,
+  toggleHint,
   type RoundState,
 } from './round';
 import { digitCap } from './typing';
@@ -84,6 +85,7 @@ export default function App() {
             setRound(pressDigit(round, digit, digitCap(settings.range)))
           }
           onErase={() => setRound(pressErase(round))}
+          onHint={() => setRound(toggleHint(round))}
           onCheck={() => {
             const next = checkAnswer(round);
             if (next.feedback === 'correct' && settings.sound) playCheer();

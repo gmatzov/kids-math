@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import ChoiceButtons from '../components/ChoiceButtons';
+import HintVisual from '../components/HintVisual';
 import Equation from '../components/Equation';
 import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
@@ -18,6 +19,7 @@ type PlayScreenProps = {
   onSelect: (value: number) => void;
   onDigit: (digit: string) => void;
   onErase: () => void;
+  onHint: () => void;
   onCheck: () => void;
   onNext: () => void;
 };
@@ -32,6 +34,7 @@ export default function PlayScreen({
   onSelect,
   onDigit,
   onErase,
+  onHint,
   onCheck,
   onNext,
 }: PlayScreenProps) {
@@ -82,9 +85,17 @@ export default function PlayScreen({
           </div>
         ) : null}
         <Equation equation={round.equation} />
+        {round.hintOpen ? (
+          <HintVisual
+            equation={round.equation}
+            range={settings.range}
+            labels={labels}
+          />
+        ) : null}
         <p className="feedback" aria-live="polite">
           {feedback}
         </p>
+        {round.nudge ? <p className="nudge">{labels.tryHint}</p> : null}
         {round.mode === 'choices' ? (
           <ChoiceButtons
             choices={round.choices}
@@ -103,6 +114,18 @@ export default function PlayScreen({
             <NumberPad labels={labels} onDigit={onDigit} onErase={onErase} />
           </>
         )}
+        <div className="help-row">
+          <button
+            type="button"
+            className={round.nudge ? 'help blink' : 'help'}
+            onClick={onHint}
+          >
+            {labels.hint}
+          </button>
+          <button type="button" className="help is-quiet" disabled>
+            {labels.show}
+          </button>
+        </div>
         <button
           key={round.shake}
           type="button"

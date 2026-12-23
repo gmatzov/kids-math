@@ -6,6 +6,7 @@ import {
   pressErase,
   selectChoice,
   startRound,
+  toggleHint,
 } from './round';
 import { defaultSettings, type Settings } from './types';
 
@@ -71,6 +72,41 @@ describe('four choices in a round', () => {
     round = pressDigit(round, '0', 2);
     round = checkAnswer(round);
     expect(round.status).toBe('correct');
+  });
+
+  it('stays on the problem after three misses and offers a hint', () => {
+    let round = startRound(fixed, () => 0);
+    const misses = round.choices.filter(
+      (choice) => choice !== round.equation.answer,
+    );
+    misses.slice(0, 3).forEach((choice) => {
+      round = checkAnswer(selectChoice(round, choice));
+    });
+    expect(round.equation.answer).toBe(0);
+    expect(round.status).toBe('answering');
+    expect(round.nudge).toBe(true);
+    expect(round.summary.correct).toBe(0);
+    expect(round.summary.entered).toBe(1);
+    round = checkAnswer(selectChoice(round, 0));
+    expect(round.summary).toMatchObject({
+      correct: 1,
+      entered: 1,
+      revealed: 0,
+    });
+  });
+
+  it('counts the first picture and ignores a second open', () => {
+    let round = startRound(fixed, () => 0);
+    round = toggleHint(round);
+    expect(round.hintOpen).toBe(true);
+    expect(round.summary.pictureHints).toBe(1);
+    expect(round.summary.correct).toBe(0);
+    round = toggleHint(round);
+    round = toggleHint(round);
+    expect(round.summary.pictureHints).toBe(1);
+    round = checkAnswer(selectChoice(round, round.equation.answer));
+    expect(round.summary.correct).toBe(1);
+    expect(round.summary.pictureHints).toBe(1);
   });
 
   it('opens the end after the last question', () => {
