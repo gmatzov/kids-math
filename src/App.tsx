@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import LanguageFlag from './components/LanguageFlag';
 import { text } from './i18n';
 import HomeScreen from './screens/HomeScreen';
 import { loadSettings, saveSettings } from './storage';
@@ -16,11 +17,23 @@ export default function App() {
   }, [labels.title, settings]);
 
   return (
-    <HomeScreen
-      settings={settings}
-      labels={labels}
-      onChange={setSettings}
-      onStart={() => undefined}
-    />
+    <>
+      <LanguageFlag
+        language={settings.language}
+        label={labels.switchTo}
+        onToggle={() =>
+          setSettings({
+            ...settings,
+            language: settings.language === 'he' ? 'en' : 'he',
+          })
+        }
+      />
+      <HomeScreen
+        settings={settings}
+        labels={labels}
+        onChange={setSettings}
+        onStart={() => undefined}
+      />
+    </>
   );
 }

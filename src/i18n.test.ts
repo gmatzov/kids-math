@@ -21,5 +21,7 @@ describe('labels', () => {
     expect(copy.en.smaller(2, 5)).toBe('2 is smaller than 5, Trade');
     expect(copy.he.noTens).toBe('אין עשרות, פורטים מהמאות');
     expect(copy.en.noTens).toBe('No tens, trade from the hundreds');
+    expect(copy.he.switchTo).toBe('English');
+    expect(copy.en.switchTo).toBe('עברית');
   });
 });
