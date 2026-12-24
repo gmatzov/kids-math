@@ -10,9 +10,10 @@ import {
 import { applyDigit, eraseDigit, typedNumber } from './typing';
 import type { AnswerMode, Equation, Settings } from './types';
 
-export type Outcome = 'open' | 'correct';
+export type Outcome = 'open' | 'correct' | 'half';
 
-export type Feedback = 'none' | 'empty' | 'wrong' | 'correct' | 'revealed';
+export type Feedback =
+  'none' | 'empty' | 'wrong' | 'correct' | 'fixed' | 'revealed';
 
 export type RoundState = {
   equation: Equation;
@@ -116,12 +117,13 @@ export function selectChoice(state: RoundState, value: number): RoundState {
 }
 
 function markCorrect(state: RoundState): RoundState {
+  const fixed = state.wrongs > 0;
   const outcomes = state.outcomes.slice();
-  if (outcomes.length > 0) outcomes[state.index] = 'correct';
+  if (outcomes.length > 0) outcomes[state.index] = fixed ? 'half' : 'correct';
   return {
     ...state,
     status: 'correct',
-    feedback: 'correct',
+    feedback: fixed ? 'fixed' : 'correct',
     outcomes,
     entered: true,
     summary: recordAnswer(state.summary, true, state.entered),

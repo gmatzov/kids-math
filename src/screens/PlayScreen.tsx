@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { Outcome } from '../round';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
 import HintVisual from '../components/HintVisual';
@@ -9,6 +10,32 @@ import type { Copy } from '../i18n';
 import { progressText } from '../progress';
 import type { RoundState } from '../round';
 import type { Settings } from '../types';
+
+const starPath =
+  'M12 2.4 14.7 8.7 21.6 9.3 16.4 13.8 18 20.6 12 16.9 6 20.6 7.6 13.8 2.4 9.3 9.3 8.7Z';
+
+function StarMark({ kind, index }: { kind: Outcome; index: number }) {
+  const clip = `star-half-${index}`;
+  return (
+    <svg className={`star is-${kind}`} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        {kind === 'half' ? (
+          <clipPath id={clip}>
+            <rect x="0" y="0" width="12" height="24" />
+          </clipPath>
+        ) : null}
+      </defs>
+      <path className="star-line" d={starPath} />
+      {kind !== 'open' ? (
+        <path
+          className="star-fill"
+          d={starPath}
+          clipPath={kind === 'half' ? `url(#${clip})` : undefined}
+        />
+      ) : null}
+    </svg>
+  );
+}
 
 type PlayScreenProps = {
   settings: Settings;
@@ -73,15 +100,25 @@ export default function PlayScreen({
   }, [onDigit, onErase, ready, round.mode]);
   let feedback = '';
   if (round.feedback === 'correct') feedback = labels.wellDone;
+  if (round.feedback === 'fixed') feedback = labels.fixedIt;
   if (round.feedback === 'wrong') feedback = labels.tryAgain;
   if (round.feedback === 'revealed') feedback = labels.hereIsTheAnswer;
 
   const feedbackClass =
     round.feedback === 'correct'
       ? 'feedback is-good'
-      : round.feedback === 'wrong'
-        ? 'feedback is-retry'
-        : 'feedback';
+      : round.feedback === 'fixed'
+        ? 'feedback is-fixed'
+        : round.feedback === 'wrong'
+          ? 'feedback is-retry'
+          : 'feedback';
+  const actionClass = ready
+    ? round.feedback === 'correct'
+      ? 'primary is-pop'
+      : round.feedback === 'fixed'
+        ? 'primary is-hop'
+        : 'primary is-next'
+    : 'primary';
   const hintClass = [
     'help',
     round.hintOpen ? 'is-open' : '',
@@ -127,12 +164,7 @@ export default function PlayScreen({
           {round.total !== null ? (
             <div className="stars" aria-hidden="true">
               {round.outcomes.map((outcome, star) => (
-                <span
-                  key={star}
-                  className={outcome === 'correct' ? 'star is-full' : 'star'}
-                >
-                  {outcome === 'correct' ? '★' : '☆'}
-                </span>
+                <StarMark key={star} kind={outcome} index={star} />
               ))}
             </div>
           ) : null}
@@ -192,7 +224,7 @@ export default function PlayScreen({
           </div>
           <button
             type="button"
-            className="primary"
+            className={actionClass}
             onClick={ready ? onNext : onCheck}
           >
             <span

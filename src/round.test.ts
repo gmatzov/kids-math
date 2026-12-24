@@ -73,6 +73,8 @@ describe('four choices in a round', () => {
     round = pressDigit(round, '0', 2);
     round = checkAnswer(round);
     expect(round.status).toBe('correct');
+    expect(round.feedback).toBe('fixed');
+    expect(round.outcomes[0]).toBe('half');
   });
 
   it('stays on the problem after three misses and offers a hint', () => {

@@ -28,6 +28,7 @@ export type Copy = {
   stop: string;
   erase: string;
   wellDone: string;
+  fixedIt: string;
   tryAgain: string;
   hereIsTheAnswer: string;
   tryHint: string;
@@ -79,6 +80,7 @@ export const copy: Record<Language, Copy> = {
     stop: 'סיום',
     erase: 'מחק',
     wellDone: 'כל הכבוד',
+    fixedIt: 'תיקנתם',
     tryAgain: 'נסו שוב',
     hereIsTheAnswer: 'הנה התשובה',
     tryHint: 'אפשר רמז',
@@ -128,6 +130,7 @@ export const copy: Record<Language, Copy> = {
     stop: 'Stop',
     erase: 'Erase',
     wellDone: 'Well done',
+    fixedIt: 'You fixed it',
     tryAgain: 'Try again',
     hereIsTheAnswer: 'Here is the answer',
     tryHint: 'Try a hint',
