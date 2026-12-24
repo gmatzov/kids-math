@@ -95,14 +95,17 @@ export default function PlayScreen({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onDigit, onErase, ready, round.mode]);
+  const asking = round.asked && round.status === 'answering';
   let feedback = '';
+  if (asking) feedback = labels.wantToSee;
   if (round.feedback === 'correct') feedback = labels.wellDone;
   if (round.feedback === 'fixed') feedback = labels.fixedIt;
   if (round.feedback === 'wrong') feedback = labels.tryAgain;
   if (round.feedback === 'revealed') feedback = labels.hereIsTheAnswer;
 
-  const feedbackClass =
-    round.feedback === 'correct' || round.feedback === 'revealed'
+  const feedbackClass = asking
+    ? 'feedback is-ask'
+    : round.feedback === 'correct' || round.feedback === 'revealed'
       ? 'feedback is-good'
       : round.feedback === 'fixed'
         ? 'feedback is-fixed'
@@ -114,7 +117,11 @@ export default function PlayScreen({
       ? 'primary is-hop'
       : 'primary is-pop'
     : 'primary';
-  const hintClass = round.nudge ? 'help blink' : 'help';
+  const hintClass = asking
+    ? 'help is-ask'
+    : round.nudge
+      ? 'help blink'
+      : 'help';
 
   return (
     <main className="page">
@@ -137,7 +144,7 @@ export default function PlayScreen({
         </div>
         <div className="play-scroll">
           <div className="stage">
-            <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
+            <Buddy name={cheer.on ? 'balloon' : 'ball'} small look={asking} />
           </div>
           <p className="progress">
             {progressText(labels, settings.length, round.index)}
@@ -196,7 +203,7 @@ export default function PlayScreen({
             disabled={ready}
             onClick={onHint}
           >
-            {labels.hint}
+            {round.asked ? labels.show : labels.hint}
           </button>
           <button
             type="button"

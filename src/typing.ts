@@ -6,10 +6,16 @@ export function digitCap(range: RangeLimit) {
   return 4;
 }
 
-export function applyDigit(current: string, digit: string, cap: number) {
+export function applyDigit(
+  current: string,
+  digit: string,
+  cap: number,
+  max = Number.POSITIVE_INFINITY,
+) {
   if (!/^[0-9]$/.test(digit) || current.length >= cap) return current;
-  if (current === '0') return digit;
-  return current + digit;
+  const next = current === '0' ? digit : current + digit;
+  if (Number(next) > max) return current;
+  return next;
 }
 
 export function eraseDigit(current: string) {

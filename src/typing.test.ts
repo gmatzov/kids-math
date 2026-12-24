@@ -14,6 +14,16 @@ describe('typing', () => {
     expect(applyDigit('1', '0', 2)).toBe('10');
   });
 
+  it('never types 11 when the cap is 10', () => {
+    expect(applyDigit('1', '1', 2, 10)).toBe('1');
+    expect(applyDigit('1', '0', 2, 10)).toBe('10');
+    expect(applyDigit('', '0', 2, 10)).toBe('0');
+    expect(applyDigit('10', '0', 3, 100)).toBe('100');
+    expect(applyDigit('10', '1', 3, 100)).toBe('10');
+    expect(applyDigit('100', '0', 4, 1000)).toBe('1000');
+    expect(applyDigit('100', '1', 4, 1000)).toBe('100');
+  });
+
   it('ignores a digit past the cap and erases back to empty', () => {
     expect(applyDigit('10', '4', 2)).toBe('10');
     expect(eraseDigit('10')).toBe('1');

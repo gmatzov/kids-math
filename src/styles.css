@@ -90,6 +90,27 @@ h1 {
   width: 44px;
 }
 
+.buddy.is-look {
+  animation: look 0.9s ease-in-out infinite;
+}
+
+.rays {
+  transform-origin: 40px 40px;
+  animation: spin 14s linear infinite;
+}
+
+@keyframes look {
+  50% {
+    transform: rotate(-8deg) translateY(-3px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .stage {
   min-height: 48px;
   display: flex;
@@ -425,8 +446,17 @@ h1 {
   font-weight: 600;
 }
 
-.help.is-open {
-  background: #e7f8ff;
+.help.is-ask {
+  background: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  animation: hop 0.4s ease-out;
+}
+
+.feedback.is-ask {
+  color: var(--ink);
+  font-size: 1.05rem;
 }
 
 .help.is-quiet,
@@ -544,8 +574,11 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .buddy,
+  .buddy.is-look,
+  .rays,
   .shake,
   .blink,
+  .help.is-ask,
   .primary.is-pop,
   .primary.is-hop,
   .primary.is-next {

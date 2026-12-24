@@ -32,6 +32,7 @@ export type Copy = {
   tryAgain: string;
   hereIsTheAnswer: string;
   tryHint: string;
+  wantToSee: string;
   allDone: string;
   fun: string;
   correct: string;
@@ -57,7 +58,7 @@ export type Copy = {
 
 export const copy: Record<Language, Copy> = {
   he: {
-    title: 'יאללה לחשב',
+    title: 'בואו נשחק',
     range: 'טווח',
     upTo10: 'עד 10',
     upTo100: 'עד 100',
@@ -72,10 +73,10 @@ export const copy: Record<Language, Copy> = {
     type: 'הקלדה',
     length: 'אורך',
     free: 'חופשי',
-    go: 'מתחילים',
+    go: 'יאללה',
     check: 'תשובה',
-    hint: 'רמז',
-    show: 'התשובה',
+    hint: 'עזרה',
+    show: 'תראו לי',
     next: 'הבא',
     stop: 'סיום',
     erase: 'מחק',
@@ -83,7 +84,8 @@ export const copy: Record<Language, Copy> = {
     fixedIt: 'תיקנתם',
     tryAgain: 'נסו שוב',
     hereIsTheAnswer: 'הנה התשובה',
-    tryHint: 'אפשר רמז',
+    tryHint: 'אפשר עזרה',
+    wantToSee: 'רוצים לראות?',
     allDone: 'סיימתם',
     fun: 'היה כיף לתרגל',
     correct: 'נכון',
@@ -102,12 +104,12 @@ export const copy: Record<Language, Copy> = {
     soundOff: 'הקול כבוי',
     switchTo: 'English',
     smaller: (top, bottom) => `${top} קטן מ-${bottom}, צריך לפרוט`,
-    questionOf: (current, total) => `שאלה ${current} מתוך ${total}`,
-    questionOnly: (current) => `שאלה ${current}`,
+    questionOf: (current) => (current === 1 ? 'יאללה' : 'עוד פעם'),
+    questionOnly: () => 'עוד פעם',
     correctOf: (correctCount, total) => `${correctCount} מתוך ${total}`,
   },
   en: {
-    title: "Let's count",
+    title: "Let's play",
     range: 'Range',
     upTo10: 'Up to 10',
     upTo100: 'Up to 100',
@@ -122,10 +124,10 @@ export const copy: Record<Language, Copy> = {
     type: 'Type',
     length: 'Length',
     free: 'Free',
-    go: 'Play',
+    go: 'Come on',
     check: 'Check',
-    hint: 'Hint',
-    show: 'Show',
+    hint: 'Help',
+    show: 'Show me',
     next: 'Next',
     stop: 'Stop',
     erase: 'Erase',
@@ -133,7 +135,8 @@ export const copy: Record<Language, Copy> = {
     fixedIt: 'You fixed it',
     tryAgain: 'Try again',
     hereIsTheAnswer: 'Here is the answer',
-    tryHint: 'Try a hint',
+    tryHint: 'Need help?',
+    wantToSee: 'Want to see it?',
     allDone: 'All done',
     fun: 'That was fun',
     correct: 'Correct',
@@ -152,8 +155,8 @@ export const copy: Record<Language, Copy> = {
     soundOff: 'Sound off',
     switchTo: 'עברית',
     smaller: (top, bottom) => `${top} is smaller than ${bottom}, Trade`,
-    questionOf: (current, total) => `Question ${current} of ${total}`,
-    questionOnly: (current) => `Question ${current}`,
+    questionOf: (current) => (current === 1 ? "Let's go" : 'Another'),
+    questionOnly: () => 'Another',
     correctOf: (correctCount, total) => `${correctCount} of ${total}`,
   },
 };

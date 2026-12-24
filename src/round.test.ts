@@ -4,6 +4,7 @@ import {
   nextProblem,
   pressDigit,
   pressErase,
+  askToSee,
   revealAnswer,
   selectChoice,
   startRound,
@@ -97,8 +98,13 @@ describe('four choices in a round', () => {
     });
   });
 
-  it('shows the answer from the one hint and does not count it clean', () => {
+  it('keeps the answer hidden until the child asks to see it', () => {
     let round = startRound(fixed, () => 0);
+    expect(revealAnswer(round)).toBe(round);
+    round = askToSee(round);
+    expect(round.status).toBe('answering');
+    expect(round.asked).toBe(true);
+    expect(askToSee(round)).toBe(round);
     round = revealAnswer(round);
     expect(round.status).toBe('revealed');
     expect(round.feedback).toBe('revealed');
