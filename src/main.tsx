@@ -8,6 +8,12 @@ if (!root) {
   throw new Error('Missing root');
 }
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
+  });
+}
+
 createRoot(root).render(
   <StrictMode>
     <App />
