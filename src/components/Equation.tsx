@@ -7,5 +7,9 @@ type EquationProps = {
 };
 
 export default function Equation({ equation, reveal = false }: EquationProps) {
-  return <p className="equation">{formatEquation(equation, reveal)}</p>;
+  return (
+    <p className={reveal ? 'equation is-shown' : 'equation'}>
+      {formatEquation(equation, reveal)}
+    </p>
+  );
 }

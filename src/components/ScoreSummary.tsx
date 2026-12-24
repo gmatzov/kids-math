@@ -14,10 +14,6 @@ export default function ScoreSummary({ labels, summary }: ScoreSummaryProps) {
         <strong>{labels.correctOf(summary.correct, summary.entered)}</strong>
       </p>
       <p>
-        <span>{labels.pictureHint}</span>
-        <strong>{summary.pictureHints}</strong>
-      </p>
-      <p>
         <span>{labels.answerShown}</span>
         <strong>{summary.revealed}</strong>
       </p>

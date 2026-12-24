@@ -83,6 +83,7 @@ h1 {
   width: 72px;
   height: auto;
   margin: 0 auto;
+  animation: bob 2.6s ease-in-out infinite;
 }
 
 .buddy.is-small {
@@ -94,11 +95,6 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.stage .hint-panel {
-  width: 100%;
-  background: transparent;
 }
 
 .go,
@@ -139,8 +135,15 @@ h1 {
   box-shadow: 0 1px 0 var(--leaf-edge);
 }
 
-.primary.is-pop {
+.primary.is-pop,
+.primary.is-next {
   animation: pop 0.48s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .primary.is-hop {
@@ -290,6 +293,10 @@ h1 {
   white-space: nowrap;
 }
 
+.equation.is-shown {
+  color: var(--leaf);
+}
+
 .play-column {
   gap: 4px;
 }
@@ -437,122 +444,6 @@ h1 {
   box-shadow: 0 3px 0 var(--leaf-edge);
 }
 
-.hint-panel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  direction: ltr;
-  padding: 2px;
-}
-
-.hint-sign {
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.ball-group,
-.rod-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  max-width: 150px;
-}
-
-.ball,
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.ball-group.coral .ball,
-.rod-group.coral .dot {
-  background: #ef6f4c;
-}
-
-.ball-group.leaf .ball,
-.rod-group.leaf .dot {
-  background: var(--leaf);
-}
-
-.rod {
-  width: 10px;
-  height: 26px;
-  border-radius: 6px;
-  display: inline-block;
-}
-
-.rod-group.coral .rod {
-  background: #ef6f4c;
-}
-
-.rod-group.leaf .rod {
-  background: var(--leaf);
-}
-
-.dot.is-opened {
-  box-shadow: 0 0 0 2px #7c6cf0;
-}
-
-.is-crossed {
-  position: relative;
-  opacity: 0.45;
-}
-
-.is-crossed::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  top: 50%;
-  border-top: 2px solid var(--ink);
-}
-
-.nothing {
-  min-width: 48px;
-  text-align: center;
-  font-weight: 600;
-}
-
-.places-wrap {
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
-}
-
-.places {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: 100%;
-}
-
-.place {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.place-name {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.place-digit {
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.place-note {
-  margin: 0;
-  font-size: 0.72rem;
-  text-align: center;
-}
-
 .blink {
   animation: blink 0.6s ease 1;
 }
@@ -652,10 +543,12 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .buddy,
   .shake,
   .blink,
   .primary.is-pop,
-  .primary.is-hop {
+  .primary.is-hop,
+  .primary.is-next {
     animation: none;
   }
 

@@ -11,17 +11,17 @@ function sameProblem(left: Equation, right: Equation) {
 }
 
 function whole(rng: () => number, max: number) {
+  if (max <= 0) return 0;
   return Math.min(max, Math.floor(rng() * (max + 1)));
 }
 
 function oneProblem(range: RangeLimit, op: Op, rng: () => number): Equation {
-  const belowCap = range - 1;
   if (op === 'add') {
-    const a = whole(rng, belowCap);
-    const b = whole(rng, Math.min(belowCap, range - a));
+    const a = whole(rng, range);
+    const b = whole(rng, range - a);
     return { a, b, op, answer: a + b };
   }
-  const a = whole(rng, belowCap);
+  const a = whole(rng, range);
   const b = whole(rng, a);
   return { a, b, op, answer: a - b };
 }

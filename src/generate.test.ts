@@ -26,7 +26,7 @@ describe('generateProblem', () => {
     const low = generateProblem(10, 'add', from([0, 0]));
     const high = generateProblem(10, 'add', from([0.999, 0.999]));
     expect(low).toEqual({ a: 0, b: 0, op: 'add', answer: 0 });
-    expect(high).toEqual({ a: 9, b: 1, op: 'add', answer: 10 });
+    expect(high).toEqual({ a: 10, b: 0, op: 'add', answer: 10 });
   });
 
   it('never adds past the cap', () => {
@@ -36,8 +36,8 @@ describe('generateProblem', () => {
         const problem = generateProblem(range, 'add', mulberry32(seed));
         expect(problem.a).toBeGreaterThanOrEqual(0);
         expect(problem.b).toBeGreaterThanOrEqual(0);
-        expect(problem.a).toBeLessThan(range);
-        expect(problem.b).toBeLessThan(range);
+        expect(problem.a).toBeLessThanOrEqual(range);
+        expect(problem.b).toBeLessThanOrEqual(range);
         expect(problem.answer).toBe(problem.a + problem.b);
         expect(problem.answer).toBeGreaterThanOrEqual(0);
         expect(problem.answer).toBeLessThanOrEqual(range);
@@ -51,7 +51,7 @@ describe('generateProblem', () => {
       for (let seed = 1; seed <= 40; seed += 1) {
         const problem = generateProblem(range, 'subtract', mulberry32(seed));
         expect(problem.a).toBeGreaterThanOrEqual(0);
-        expect(problem.a).toBeLessThan(range);
+        expect(problem.a).toBeLessThanOrEqual(range);
         expect(problem.b).toBeGreaterThanOrEqual(0);
         expect(problem.b).toBeLessThanOrEqual(problem.a);
         expect(problem.answer).toBe(problem.a - problem.b);
@@ -83,6 +83,21 @@ describe('generateProblem', () => {
     );
   });
 
+  it('keeps every number from 0 through the cap, so 11 never appears up to 10', () => {
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const problem = generateProblem(10, 'both', mulberry32(seed));
+      for (const value of [problem.a, problem.b, problem.answer]) {
+        expect(Number.isInteger(value)).toBe(true);
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(10);
+      }
+      if (problem.op === 'add') {
+        expect(problem.a + problem.b).toBe(problem.answer);
+        expect(problem.answer).toBeLessThanOrEqual(10);
+      }
+    }
+  });
+
   it('rolls once more when the problem matches the previous one', () => {
     const previous: Equation = { a: 0, b: 0, op: 'add', answer: 0 };
     const next = generateProblem(
@@ -101,8 +116,8 @@ describe('generateProblem', () => {
         const problem = generateProblem(range, 'both', mulberry32(seed));
         expect(problem.a).toBeGreaterThanOrEqual(0);
         expect(problem.b).toBeGreaterThanOrEqual(0);
-        expect(problem.a).toBeLessThan(range);
-        expect(problem.b).toBeLessThan(range);
+        expect(problem.a).toBeLessThanOrEqual(range);
+        expect(problem.b).toBeLessThanOrEqual(range);
         expect(problem.answer).toBeGreaterThanOrEqual(0);
         expect(problem.answer).toBeLessThanOrEqual(range);
         if (problem.op === 'subtract')

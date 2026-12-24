@@ -3,7 +3,6 @@ import { generateProblem } from './generate';
 import {
   freshSummary,
   recordAnswer,
-  recordPicture,
   recordReveal,
   type Summary,
 } from './score';
@@ -32,8 +31,6 @@ export type RoundState = {
   entered: boolean;
   wrongs: number;
   nudge: boolean;
-  hintOpen: boolean;
-  pictureUsed: boolean;
   summary: Summary;
 };
 
@@ -63,21 +60,7 @@ export function startRound(
     entered: false,
     wrongs: 0,
     nudge: false,
-    hintOpen: false,
-    pictureUsed: false,
     summary: freshSummary,
-  };
-}
-
-export function toggleHint(state: RoundState): RoundState {
-  if (state.hintOpen) return { ...state, hintOpen: false };
-  return {
-    ...state,
-    hintOpen: true,
-    entered: true,
-    pictureUsed: true,
-    nudge: false,
-    summary: recordPicture(state.summary, state.entered, state.pictureUsed),
   };
 }
 
@@ -100,12 +83,13 @@ export function pressErase(state: RoundState): RoundState {
 }
 
 export function revealAnswer(state: RoundState): RoundState {
-  if (!state.pictureUsed || state.status !== 'answering') return state;
+  if (state.status !== 'answering') return state;
   return {
     ...state,
     status: 'revealed',
     feedback: 'revealed',
     entered: true,
+    nudge: false,
     summary: recordReveal(state.summary, state.entered, false),
   };
 }
@@ -186,8 +170,6 @@ export function nextProblem(
     entered: false,
     wrongs: 0,
     nudge: false,
-    hintOpen: false,
-    pictureUsed: false,
     status: 'answering',
     feedback: 'none',
   };

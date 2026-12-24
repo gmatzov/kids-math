@@ -26,17 +26,19 @@ describe('buildChoices', () => {
         expect(
           choices.filter((choice) => choice === equation.answer),
         ).toHaveLength(1);
-        expect(choices.every((choice) => choice >= 0)).toBe(true);
+        expect(choices.every((choice) => choice >= 0 && choice <= range)).toBe(
+          true,
+        );
       }
     }
   });
 
-  it('draws the other three from the planned misses for 8 + 5', () => {
-    const equation: Equation = { a: 8, b: 5, op: 'add', answer: 13 };
-    const allowed = new Set([13, 14, 12, 15, 11, 8, 5, 3]);
-    for (let seed = 1; seed <= 20; seed += 1) {
+  it('never offers 11 when the cap is 10', () => {
+    const equation: Equation = { a: 6, b: 4, op: 'add', answer: 10 };
+    for (let seed = 1; seed <= 30; seed += 1) {
       const choices = buildChoices(equation, 10, mulberry32(seed));
-      expect(choices.every((choice) => allowed.has(choice))).toBe(true);
+      expect(choices).toContain(10);
+      expect(choices.every((choice) => choice >= 0 && choice <= 10)).toBe(true);
     }
   });
 

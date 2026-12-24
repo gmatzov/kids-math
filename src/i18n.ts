@@ -57,7 +57,7 @@ export type Copy = {
 
 export const copy: Record<Language, Copy> = {
   he: {
-    title: 'חשבון',
+    title: 'יאללה לחשב',
     range: 'טווח',
     upTo10: 'עד 10',
     upTo100: 'עד 100',
@@ -72,7 +72,7 @@ export const copy: Record<Language, Copy> = {
     type: 'הקלדה',
     length: 'אורך',
     free: 'חופשי',
-    go: 'קדימה',
+    go: 'מתחילים',
     check: 'תשובה',
     hint: 'רמז',
     show: 'התשובה',
@@ -102,12 +102,12 @@ export const copy: Record<Language, Copy> = {
     soundOff: 'הקול כבוי',
     switchTo: 'English',
     smaller: (top, bottom) => `${top} קטן מ-${bottom}, צריך לפרוט`,
-    questionOf: (current, total) => `תרגיל ${current} מתוך ${total}`,
-    questionOnly: (current) => `תרגיל ${current}`,
+    questionOf: (current, total) => `שאלה ${current} מתוך ${total}`,
+    questionOnly: (current) => `שאלה ${current}`,
     correctOf: (correctCount, total) => `${correctCount} מתוך ${total}`,
   },
   en: {
-    title: 'Math',
+    title: "Let's count",
     range: 'Range',
     upTo10: 'Up to 10',
     upTo100: 'Up to 100',
@@ -122,7 +122,7 @@ export const copy: Record<Language, Copy> = {
     type: 'Type',
     length: 'Length',
     free: 'Free',
-    go: 'Go',
+    go: 'Play',
     check: 'Check',
     hint: 'Hint',
     show: 'Show',

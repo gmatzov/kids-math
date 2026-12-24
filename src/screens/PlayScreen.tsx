@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import type { Outcome } from '../round';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
-import HintVisual from '../components/HintVisual';
 import Equation from '../components/Equation';
 import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
@@ -48,7 +47,6 @@ type PlayScreenProps = {
   onDigit: (digit: string) => void;
   onErase: () => void;
   onHint: () => void;
-  onReveal: () => void;
   onCheck: () => void;
   onNext: () => void;
 };
@@ -64,7 +62,6 @@ export default function PlayScreen({
   onDigit,
   onErase,
   onHint,
-  onReveal,
   onCheck,
   onNext,
 }: PlayScreenProps) {
@@ -105,7 +102,7 @@ export default function PlayScreen({
   if (round.feedback === 'revealed') feedback = labels.hereIsTheAnswer;
 
   const feedbackClass =
-    round.feedback === 'correct'
+    round.feedback === 'correct' || round.feedback === 'revealed'
       ? 'feedback is-good'
       : round.feedback === 'fixed'
         ? 'feedback is-fixed'
@@ -113,19 +110,11 @@ export default function PlayScreen({
           ? 'feedback is-retry'
           : 'feedback';
   const actionClass = ready
-    ? round.feedback === 'correct'
-      ? 'primary is-pop'
-      : round.feedback === 'fixed'
-        ? 'primary is-hop'
-        : 'primary is-next'
+    ? round.feedback === 'fixed'
+      ? 'primary is-hop'
+      : 'primary is-pop'
     : 'primary';
-  const hintClass = [
-    'help',
-    round.hintOpen ? 'is-open' : '',
-    round.nudge ? 'blink' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const hintClass = round.nudge ? 'help blink' : 'help';
 
   return (
     <main className="page">
@@ -148,15 +137,7 @@ export default function PlayScreen({
         </div>
         <div className="play-scroll">
           <div className="stage">
-            {round.hintOpen ? (
-              <HintVisual
-                equation={round.equation}
-                range={settings.range}
-                labels={labels}
-              />
-            ) : (
-              <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
-            )}
+            <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
           </div>
           <p className="progress">
             {progressText(labels, settings.length, round.index)}
@@ -209,19 +190,14 @@ export default function PlayScreen({
           )}
         </div>
         <div className="play-dock">
-          <div className="help-row">
-            <button type="button" className={hintClass} onClick={onHint}>
-              {labels.hint}
-            </button>
-            <button
-              type="button"
-              className={round.pictureUsed ? 'help' : 'help is-quiet'}
-              disabled={!round.pictureUsed || round.status !== 'answering'}
-              onClick={onReveal}
-            >
-              {labels.show}
-            </button>
-          </div>
+          <button
+            type="button"
+            className={ready ? 'help is-quiet' : hintClass}
+            disabled={ready}
+            onClick={onHint}
+          >
+            {labels.hint}
+          </button>
           <button
             type="button"
             className={actionClass}

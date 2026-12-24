@@ -7,7 +7,6 @@ import {
   revealAnswer,
   selectChoice,
   startRound,
-  toggleHint,
 } from './round';
 import { defaultSettings, type Settings } from './types';
 
@@ -98,36 +97,22 @@ describe('four choices in a round', () => {
     });
   });
 
-  it('counts the first picture and ignores a second open', () => {
+  it('shows the answer from the one hint and does not count it clean', () => {
     let round = startRound(fixed, () => 0);
-    round = toggleHint(round);
-    expect(round.hintOpen).toBe(true);
-    expect(round.summary.pictureHints).toBe(1);
-    expect(round.summary.correct).toBe(0);
-    round = toggleHint(round);
-    round = toggleHint(round);
-    expect(round.summary.pictureHints).toBe(1);
-    round = checkAnswer(selectChoice(round, round.equation.answer));
-    expect(round.summary.correct).toBe(1);
-    expect(round.summary.pictureHints).toBe(1);
-  });
-
-  it('shows the answer only after the picture, and does not count it clean', () => {
-    let round = startRound(fixed, () => 0);
-    expect(revealAnswer(round)).toBe(round);
-    round = toggleHint(round);
     round = revealAnswer(round);
     expect(round.status).toBe('revealed');
+    expect(round.feedback).toBe('revealed');
     expect(round.summary).toMatchObject({
       correct: 0,
-      pictureHints: 1,
+      pictureHints: 0,
       revealed: 1,
       entered: 1,
     });
     expect(round.outcomes[0]).toBe('open');
-    expect(revealAnswer(round).summary.revealed).toBe(1);
+    expect(revealAnswer(round)).toBe(round);
     const moved = nextProblem(round, fixed, () => 0.4);
     expect(moved.index).toBe(1);
+    expect(moved.status).toBe('answering');
     expect(moved.outcomes[0]).toBe('open');
   });
 
