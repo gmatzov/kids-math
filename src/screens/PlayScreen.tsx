@@ -3,6 +3,7 @@ import type { Outcome } from '../round';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
 import Equation from '../components/Equation';
+import HintPicture from '../components/HintPicture';
 import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
@@ -115,15 +116,19 @@ export default function PlayScreen({
       : 'primary is-pop'
     : 'primary';
   const hintClass = round.nudge ? 'help blink' : 'help';
+  const hintOpen = round.status === 'revealed';
 
   return (
     <main className="page">
       <div
-        className={
-          round.mode === 'type'
-            ? 'column play-column is-typing'
-            : 'column play-column'
-        }
+        className={[
+          'column',
+          'play-column',
+          round.mode === 'type' ? 'is-typing' : '',
+          hintOpen ? 'is-hint' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
       >
         <div className="play-tools">
           <button type="button" className="back" onClick={onHome}>
@@ -136,27 +141,36 @@ export default function PlayScreen({
           />
         </div>
         <div className="play-scroll">
-          <div className="stage">
-            <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
-          </div>
+          {hintOpen ? null : (
+            <div className="stage">
+              <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
+            </div>
+          )}
           <p className="progress">
             {progressText(labels, settings.length, round.index)}
           </p>
-          {round.total !== null ? (
+          {round.total !== null && !hintOpen ? (
             <div className="stars" aria-hidden="true">
               {round.outcomes.map((outcome, star) => (
                 <StarMark key={star} kind={outcome} index={star} />
               ))}
             </div>
           ) : null}
-          <Equation
-            equation={round.equation}
-            reveal={round.status === 'revealed'}
-          />
-          <p className={feedbackClass} aria-live="polite">
-            {feedback}
-          </p>
-          {round.nudge ? <p className="nudge">{labels.tryHint}</p> : null}
+          <Equation equation={round.equation} reveal={hintOpen} />
+          {hintOpen ? (
+            <HintPicture
+              equation={round.equation}
+              caption={labels.count}
+              language={settings.language}
+            />
+          ) : (
+            <p className={feedbackClass} aria-live="polite">
+              {feedback}
+            </p>
+          )}
+          {round.nudge && !hintOpen ? (
+            <p className="nudge">{labels.tryHint}</p>
+          ) : null}
           {round.mode === 'choices' ? (
             <ChoiceButtons
               choices={round.choices}
@@ -196,7 +210,7 @@ export default function PlayScreen({
             disabled={ready}
             onClick={onHint}
           >
-            {labels.show}
+            {labels.hint}
           </button>
           <button
             type="button"
