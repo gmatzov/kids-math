@@ -651,8 +651,9 @@ h1 {
 .choice.is-marked,
 .choice.is-marked:disabled {
   opacity: 1;
-  border-color: var(--leaf);
-  background: #e5f6ec;
+  border-color: var(--leaf-edge);
+  background: var(--leaf);
+  color: #fffdf8;
   box-shadow: 0 3px 0 var(--leaf-edge);
 }
 

@@ -95,7 +95,7 @@ export default function PlayScreen({
       ? 'help blink'
       : 'help';
   const hintOpen = round.hinted || round.status === 'revealed';
-  const answerShown = round.status === 'revealed';
+  const answerShown = round.status === 'revealed' || round.status === 'correct';
 
   return (
     <main className="page">
@@ -150,9 +150,7 @@ export default function PlayScreen({
               choices={round.choices}
               selected={round.selected}
               faded={round.faded}
-              marked={
-                round.status === 'revealed' ? round.equation.answer : null
-              }
+              marked={answerShown ? round.equation.answer : null}
               locked={ready}
               onSelect={onSelect}
             />
