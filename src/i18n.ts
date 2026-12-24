@@ -32,7 +32,6 @@ export type Copy = {
   tryAgain: string;
   hereIsTheAnswer: string;
   tryHint: string;
-  wantToSee: string;
   allDone: string;
   fun: string;
   correct: string;
@@ -85,7 +84,6 @@ export const copy: Record<Language, Copy> = {
     tryAgain: 'נסו שוב',
     hereIsTheAnswer: 'הנה התשובה',
     tryHint: 'אפשר עזרה',
-    wantToSee: 'רוצים לראות?',
     allDone: 'סיימתם',
     fun: 'היה כיף לתרגל',
     correct: 'נכון',
@@ -136,7 +134,6 @@ export const copy: Record<Language, Copy> = {
     tryAgain: 'Try again',
     hereIsTheAnswer: 'Here is the answer',
     tryHint: 'Need help?',
-    wantToSee: 'Want to see it?',
     allDone: 'All done',
     fun: 'That was fun',
     correct: 'Correct',

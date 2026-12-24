@@ -31,7 +31,6 @@ export type RoundState = {
   entered: boolean;
   wrongs: number;
   nudge: boolean;
-  asked: boolean;
   summary: Summary;
 };
 
@@ -61,7 +60,6 @@ export function startRound(
     entered: false,
     wrongs: 0,
     nudge: false,
-    asked: false,
     summary: freshSummary,
   };
 }
@@ -85,13 +83,8 @@ export function pressErase(state: RoundState): RoundState {
   return { ...state, typed: eraseDigit(state.typed), feedback: 'none' };
 }
 
-export function askToSee(state: RoundState): RoundState {
-  if (state.status !== 'answering' || state.asked) return state;
-  return { ...state, asked: true, nudge: false, feedback: 'none' };
-}
-
 export function revealAnswer(state: RoundState): RoundState {
-  if (state.status !== 'answering' || !state.asked) return state;
+  if (state.status !== 'answering') return state;
   return {
     ...state,
     status: 'revealed',
@@ -178,7 +171,6 @@ export function nextProblem(
     entered: false,
     wrongs: 0,
     nudge: false,
-    asked: false,
     status: 'answering',
     feedback: 'none',
   };
