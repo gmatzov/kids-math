@@ -1,14 +1,16 @@
 :root {
-  --sky: #c8ecff;
+  --sky: #f6efe4;
   --paper: #fffdf8;
-  --ink: #16324f;
-  --ink-soft: #3d5a73;
-  --lemon: #ffc107;
-  --lemon-edge: #e09800;
-  --leaf: #0c6b3a;
-  --leaf-edge: #084e2a;
-  --line: #8ecae6;
-  --berry: #c4382c;
+  --ink: #2c2a4a;
+  --ink-soft: #5c5670;
+  --lemon: #ffb703;
+  --lemon-edge: #e09a00;
+  --leaf: #1f8a70;
+  --leaf-edge: #146955;
+  --line: #ead9c1;
+  --berry: #e76f51;
+  --amber: #ffb703;
+  --teal: #2a9d8f;
   color: var(--ink);
   background: var(--sky);
   font-family: Fredoka, 'Segoe UI', system-ui, sans-serif;
@@ -30,7 +32,8 @@ body,
 body {
   margin: 0;
   overflow: hidden;
-  background: var(--sky);
+  background:
+    radial-gradient(circle at 50% -10%, #ffe3b8 0%, transparent 46%), var(--sky);
 }
 
 button {
@@ -231,7 +234,7 @@ h1 {
   border-radius: 14px;
   border: 2px solid var(--line);
   background: var(--paper);
-  box-shadow: 0 3px 0 #7eb6d4;
+  box-shadow: 0 3px 0 #e0c4a0;
 }
 
 .setting-options button {
@@ -269,7 +272,7 @@ h1 {
 .stop:active,
 .speaker:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #7eb6d4;
+  box-shadow: 0 1px 0 #e0c4a0;
 }
 
 .tool-row {
@@ -303,7 +306,7 @@ h1 {
   border: 2px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
-  box-shadow: 0 3px 0 #7eb6d4;
+  box-shadow: 0 3px 0 #e0c4a0;
   overflow: hidden;
 }
 
@@ -344,10 +347,15 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
   min-height: 0;
   overflow: auto;
+}
+
+.hint-join.is-stack {
+  flex-direction: column;
+  gap: 2px;
 }
 
 .hint-pile {
@@ -358,7 +366,7 @@ h1 {
   max-width: 46%;
 }
 
-.hint-pile:only-child {
+.hint-join.is-stack .hint-pile {
   max-width: 100%;
 }
 
@@ -366,19 +374,23 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
+}
+
+.hint-join:not(.is-stack) .hint-row {
+  max-width: 168px;
 }
 
 .dot {
   position: relative;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--lemon);
+  background: var(--amber);
   color: var(--ink);
   font-size: 0.62rem;
   font-weight: 700;
@@ -386,7 +398,7 @@ h1 {
 }
 
 .dot.is-b {
-  background: #9fd4ee;
+  background: var(--teal);
 }
 
 .dot.is-ten {
@@ -559,7 +571,7 @@ h1 {
   border: 2px solid var(--line);
   border-radius: 16px;
   padding: 2px 14px;
-  box-shadow: 0 3px 0 #7eb6d4;
+  box-shadow: 0 3px 0 #e0c4a0;
 }
 
 .score p {
@@ -592,6 +604,12 @@ h1 {
   flex: 1;
   min-height: 40px;
   font-weight: 600;
+}
+
+.help.is-show {
+  background: #fff1cc;
+  border-color: var(--lemon-edge);
+  color: var(--ink);
 }
 
 .help.is-ask {

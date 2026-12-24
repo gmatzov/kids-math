@@ -19,7 +19,10 @@ describe('labels', () => {
     expect(copy.he.subtract).toBe('− חיסור');
     expect(copy.he.home).toBe('בית');
     expect(copy.en.home).toBe('Home');
-    expect(copy.he.hint).toBe('עזרה');
+    expect(copy.he.hint).toBe('רמז');
+    expect(copy.he.show).toBe('הצג תשובה');
+    expect(copy.he.type).toBe('מקלדת');
+    expect(copy.en.type).toBe('Keyboard');
     expect(copy.he.count).toBe('ספרו');
     expect(copy.he.questionOf(1, 5)).toBe('יאללה');
     expect(copy.he.questionOf(2, 5)).toBe('עוד פעם');

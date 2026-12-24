@@ -61,12 +61,14 @@ type HintPictureProps = {
   equation: Equation;
   caption: string;
   language: Language;
+  shown: boolean;
 };
 
 export default function HintPicture({
   equation,
   caption,
   language,
+  shown,
 }: HintPictureProps) {
   const hint = buildHint(equation);
   const live = [...hint.left, ...hint.right].filter(
@@ -80,16 +82,18 @@ export default function HintPicture({
       className="hint-card"
       dir="ltr"
       role="img"
-      aria-label={hintSentence(equation, language)}
+      aria-label={hintSentence(equation, language, shown)}
       data-op={hint.op}
       data-live={live}
       data-gone={gone}
     >
       <p className="hint-caption">{caption}</p>
-      <div className="hint-join">
+      <div
+        className={hint.op === 'subtract' ? 'hint-join is-stack' : 'hint-join'}
+      >
         <Pile tokens={hint.left} />
-        {hint.op === 'add' ? <span className="hint-sign">+</span> : null}
-        {hint.op === 'add' ? <Pile tokens={hint.right} /> : null}
+        <span className="hint-sign">{hint.op === 'add' ? '+' : '−'}</span>
+        <Pile tokens={hint.right} />
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { generateProblem } from './generate';
 import {
   freshSummary,
   recordAnswer,
+  recordPicture,
   recordReveal,
   type Summary,
 } from './score';
@@ -31,6 +32,7 @@ export type RoundState = {
   entered: boolean;
   wrongs: number;
   nudge: boolean;
+  hinted: boolean;
   summary: Summary;
 };
 
@@ -60,7 +62,19 @@ export function startRound(
     entered: false,
     wrongs: 0,
     nudge: false,
+    hinted: false,
     summary: freshSummary,
+  };
+}
+
+export function showHint(state: RoundState): RoundState {
+  if (state.status !== 'answering' || state.hinted) return state;
+  return {
+    ...state,
+    hinted: true,
+    nudge: false,
+    entered: true,
+    summary: recordPicture(state.summary, state.entered, false),
   };
 }
 
@@ -171,6 +185,7 @@ export function nextProblem(
     entered: false,
     wrongs: 0,
     nudge: false,
+    hinted: false,
     status: 'answering',
     feedback: 'none',
   };

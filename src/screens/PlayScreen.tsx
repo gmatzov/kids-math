@@ -115,8 +115,13 @@ export default function PlayScreen({
       ? 'primary is-hop'
       : 'primary is-pop'
     : 'primary';
-  const hintClass = round.nudge ? 'help blink' : 'help';
-  const hintOpen = round.status === 'revealed';
+  const hintClass = round.hinted
+    ? 'help is-show'
+    : round.nudge
+      ? 'help blink'
+      : 'help';
+  const hintOpen = round.hinted || round.status === 'revealed';
+  const answerShown = round.status === 'revealed';
 
   return (
     <main className="page">
@@ -141,11 +146,9 @@ export default function PlayScreen({
           />
         </div>
         <div className="play-scroll">
-          {hintOpen ? null : (
-            <div className="stage">
-              <Buddy name={cheer.on ? 'balloon' : 'ball'} small />
-            </div>
-          )}
+          <div className="stage">
+            <Buddy name={answerShown || cheer.on ? 'balloon' : 'ball'} small />
+          </div>
           <p className="progress">
             {progressText(labels, settings.length, round.index)}
           </p>
@@ -156,12 +159,13 @@ export default function PlayScreen({
               ))}
             </div>
           ) : null}
-          <Equation equation={round.equation} reveal={hintOpen} />
+          <Equation equation={round.equation} reveal={answerShown} />
           {hintOpen ? (
             <HintPicture
               equation={round.equation}
-              caption={labels.count}
+              caption={answerShown ? labels.hereIsTheAnswer : labels.count}
               language={settings.language}
+              shown={answerShown}
             />
           ) : (
             <p className={feedbackClass} aria-live="polite">
@@ -210,7 +214,7 @@ export default function PlayScreen({
             disabled={ready}
             onClick={onHint}
           >
-            {labels.hint}
+            {round.hinted ? labels.show : labels.hint}
           </button>
           <button
             type="button"

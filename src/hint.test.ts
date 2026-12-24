@@ -41,25 +41,25 @@ describe('counting hint', () => {
     expect(tally(buildHint(problem(10, 0, 'add')).left).tens).toBe(0);
   });
 
-  it('crosses out the circles taken away', () => {
+  it('stacks subtraction as two groups with a minus between them', () => {
     const hint = buildHint(problem(7, 2, 'subtract'));
-    expect(tally(hint.left)).toMatchObject({ ones: 5, goneOnes: 2 });
-    expect(hint.right).toEqual([]);
+    expect(hint.op).toBe('subtract');
+    expect(tally(hint.left)).toMatchObject({ ones: 7, goneOnes: 0 });
+    expect(tally(hint.right)).toMatchObject({ ones: 2, goneOnes: 0 });
+    expect(hint.left.every((token) => token.group === 'a')).toBe(true);
+    expect(hint.right.every((token) => token.group === 'b')).toBe(true);
   });
 
-  it('opens a ten when the ones are not enough', () => {
+  it('keeps the taken group in its own color', () => {
     expect(tally(buildHint(problem(30, 1, 'subtract')).left)).toMatchObject({
-      tens: 2,
-      ones: 9,
-      goneOnes: 1,
-    });
-  });
-
-  it('crosses out whole tens when that is enough', () => {
-    expect(tally(buildHint(problem(100, 40, 'subtract')).left)).toMatchObject({
-      tens: 6,
-      goneTens: 4,
+      tens: 3,
       ones: 0,
+    });
+    expect(tally(buildHint(problem(30, 1, 'subtract')).right)).toMatchObject({
+      ones: 1,
+    });
+    expect(tally(buildHint(problem(100, 40, 'subtract')).right)).toMatchObject({
+      tens: 4,
       hundreds: 0,
     });
   });
@@ -71,14 +71,16 @@ describe('counting hint', () => {
     expect(tally(buildHint(problem(1000, 0, 'subtract')).left).hundreds).toBe(
       10,
     );
+    expect(tally(buildHint(problem(1000, 0, 'subtract')).right).empty).toBe(1);
   });
 
-  it('says the count and the answer in short words', () => {
-    expect(hintSentence(problem(3, 2, 'add'), 'he')).toBe(
+  it('keeps the answer out of the hint until it is shown', () => {
+    expect(hintSentence(problem(3, 2, 'add'), 'he')).toBe('ספרו 3 ועוד 2');
+    expect(hintSentence(problem(3, 2, 'add'), 'he', true)).toBe(
       'ספרו 3 ועוד 2. התשובה 5',
     );
     expect(hintSentence(problem(7, 2, 'subtract'), 'en')).toBe(
-      'Start with 7. Take away 2. 5 left',
+      'Count 7. Take away 2',
     );
   });
 });

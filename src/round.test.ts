@@ -5,6 +5,7 @@ import {
   pressDigit,
   pressErase,
   revealAnswer,
+  showHint,
   selectChoice,
   startRound,
 } from './round';
@@ -97,15 +98,21 @@ describe('four choices in a round', () => {
     });
   });
 
-  it('shows the answer on the first request and does not count it clean', () => {
+  it('shows circles first and the answer only on the next tap', () => {
     let round = startRound(fixed, () => 0);
     expect(round.status).toBe('answering');
+    round = showHint(round);
+    expect(round.status).toBe('answering');
+    expect(round.hinted).toBe(true);
+    expect(round.summary.pictureHints).toBe(1);
+    expect(round.summary.revealed).toBe(0);
+    expect(showHint(round)).toBe(round);
     round = revealAnswer(round);
     expect(round.status).toBe('revealed');
     expect(round.feedback).toBe('revealed');
     expect(round.summary).toMatchObject({
       correct: 0,
-      pictureHints: 0,
+      pictureHints: 1,
       revealed: 1,
       entered: 1,
     });
