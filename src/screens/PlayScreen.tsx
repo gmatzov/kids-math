@@ -1,41 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { Outcome } from '../round';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
 import Equation from '../components/Equation';
 import HintPicture from '../components/HintPicture';
 import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
+import Stars from '../components/Stars';
 import type { Copy } from '../i18n';
 import { progressText } from '../progress';
 import type { RoundState } from '../round';
 import type { Settings } from '../types';
-
-const starPath =
-  'M12 2.4 14.7 8.7 21.6 9.3 16.4 13.8 18 20.6 12 16.9 6 20.6 7.6 13.8 2.4 9.3 9.3 8.7Z';
-
-function StarMark({ kind, index }: { kind: Outcome; index: number }) {
-  const clip = `star-half-${index}`;
-  return (
-    <svg className={`star is-${kind}`} viewBox="0 0 24 24" aria-hidden="true">
-      <defs>
-        {kind === 'half' ? (
-          <clipPath id={clip}>
-            <rect x="0" y="0" width="12" height="24" />
-          </clipPath>
-        ) : null}
-      </defs>
-      <path className="star-line" d={starPath} />
-      {kind !== 'open' ? (
-        <path
-          className="star-fill"
-          d={starPath}
-          clipPath={kind === 'half' ? `url(#${clip})` : undefined}
-        />
-      ) : null}
-    </svg>
-  );
-}
 
 type PlayScreenProps = {
   settings: Settings;
@@ -153,11 +127,7 @@ export default function PlayScreen({
             {progressText(labels, settings.length, round.index)}
           </p>
           {round.total !== null && !hintOpen ? (
-            <div className="stars" aria-hidden="true">
-              {round.outcomes.map((outcome, star) => (
-                <StarMark key={star} kind={outcome} index={star} />
-              ))}
-            </div>
+            <Stars outcomes={round.outcomes} />
           ) : null}
           <Equation equation={round.equation} reveal={answerShown} />
           {hintOpen ? (
@@ -216,18 +186,20 @@ export default function PlayScreen({
           >
             {round.hinted ? labels.show : labels.hint}
           </button>
-          <button
-            type="button"
-            className={actionClass}
-            onClick={ready ? onNext : onCheck}
-          >
-            <span
-              key={round.shake}
-              className={round.feedback === 'empty' ? 'shake' : undefined}
+          {round.mode === 'type' || ready ? (
+            <button
+              type="button"
+              className={actionClass}
+              onClick={ready ? onNext : onCheck}
             >
-              {ready ? labels.next : labels.check}
-            </span>
-          </button>
+              <span
+                key={round.shake}
+                className={round.feedback === 'empty' ? 'shake' : undefined}
+              >
+                {ready ? labels.next : labels.check}
+              </span>
+            </button>
+          ) : null}
           {settings.length === 'free' ? (
             <button type="button" className="stop" onClick={onStop}>
               {labels.stop}

@@ -24,10 +24,10 @@ describe('labels', () => {
     expect(copy.he.type).toBe('מקלדת');
     expect(copy.en.type).toBe('Keyboard');
     expect(copy.he.count).toBe('ספרו');
-    expect(copy.he.questionOf(1, 5)).toBe('יאללה');
-    expect(copy.he.questionOf(2, 5)).toBe('עוד פעם');
-    expect(copy.en.questionOf(1, 10)).toBe("Let's go");
-    expect(copy.en.questionOf(2, 5)).toBe('Another');
+    expect(copy.he.questionOf(1, 5)).toBe('1 מתוך 5');
+    expect(copy.he.questionOf(2, 5)).toBe('2 מתוך 5');
+    expect(copy.en.questionOf(1, 10)).toBe('1 of 10');
+    expect(copy.en.questionOf(2, 5)).toBe('2 of 5');
     expect(copy.he.correctOf(4, 6)).toBe('4 מתוך 6');
     expect(copy.en.correctOf(4, 6)).toBe('4 of 6');
     expect(copy.he.smaller(2, 5)).toBe('2 קטן מ-5, צריך לפרוט');

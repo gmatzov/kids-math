@@ -21,11 +21,22 @@ function rows(tokens: HintToken[]) {
     .filter((row) => row.length > 0);
 }
 
+function linesOf(tokens: HintToken[]) {
+  return rows(tokens).flatMap((row) => {
+    const size = row[0].kind === 'hundred' ? 4 : 5;
+    const lines: HintToken[][] = [];
+    for (let index = 0; index < row.length; index += size) {
+      lines.push(row.slice(index, index + size));
+    }
+    return lines;
+  });
+}
+
 function Pile({ tokens }: { tokens: HintToken[] }) {
   return (
     <div className="hint-pile">
-      {rows(tokens).map((row) => (
-        <div className="hint-row" key={row[0].kind}>
+      {linesOf(tokens).map((row, line) => (
+        <div className="hint-row" key={`${row[0].kind}-${line}`}>
           {row.map((token, index) => (
             <span
               key={`${token.kind}-${token.group}-${index}`}

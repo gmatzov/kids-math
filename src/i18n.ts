@@ -104,8 +104,8 @@ export const copy: Record<Language, Copy> = {
     soundOff: 'הקול כבוי',
     switchTo: 'English',
     smaller: (top, bottom) => `${top} קטן מ-${bottom}, צריך לפרוט`,
-    questionOf: (current) => (current === 1 ? 'יאללה' : 'עוד פעם'),
-    questionOnly: () => 'עוד פעם',
+    questionOf: (current, total) => `${current} מתוך ${total}`,
+    questionOnly: (current) => `תרגיל ${current}`,
     correctOf: (correctCount, total) => `${correctCount} מתוך ${total}`,
   },
   en: {
@@ -155,8 +155,8 @@ export const copy: Record<Language, Copy> = {
     soundOff: 'Sound off',
     switchTo: 'עברית',
     smaller: (top, bottom) => `${top} is smaller than ${bottom}, Trade`,
-    questionOf: (current) => (current === 1 ? "Let's go" : 'Another'),
-    questionOnly: () => 'Another',
+    questionOf: (current, total) => `${current} of ${total}`,
+    questionOnly: (current) => `Question ${current}`,
     correctOf: (correctCount, total) => `${correctCount} of ${total}`,
   },
 };

@@ -10,7 +10,7 @@ import {
 import { applyDigit, eraseDigit, typedNumber } from './typing';
 import type { AnswerMode, Equation, Settings } from './types';
 
-export type Outcome = 'open' | 'correct' | 'half';
+export type Outcome = 'open' | 'correct';
 
 export type Feedback =
   'none' | 'empty' | 'wrong' | 'correct' | 'fixed' | 'revealed';
@@ -112,13 +112,13 @@ export function revealAnswer(state: RoundState): RoundState {
 export function selectChoice(state: RoundState, value: number): RoundState {
   if (state.status !== 'answering' || state.faded.includes(value)) return state;
   if (!state.choices.includes(value)) return state;
-  return { ...state, selected: value, feedback: 'none' };
+  return checkAnswer({ ...state, selected: value, feedback: 'none' });
 }
 
 function markCorrect(state: RoundState): RoundState {
   const fixed = state.wrongs > 0;
   const outcomes = state.outcomes.slice();
-  if (outcomes.length > 0) outcomes[state.index] = fixed ? 'half' : 'correct';
+  if (outcomes.length > 0) outcomes[state.index] = 'correct';
   return {
     ...state,
     status: 'correct',

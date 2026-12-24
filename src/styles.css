@@ -331,7 +331,6 @@ h1 {
 }
 
 .hint-card {
-  max-height: 168px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -350,7 +349,7 @@ h1 {
   gap: 8px;
   width: 100%;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .hint-join.is-stack {
@@ -377,16 +376,12 @@ h1 {
   gap: 4px;
 }
 
-.hint-join:not(.is-stack) .hint-row {
-  max-width: 168px;
-}
-
 .dot {
   position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   flex: none;
   border: 2px solid var(--ink);
   border-radius: 50%;
@@ -402,8 +397,8 @@ h1 {
 }
 
 .dot.is-ten {
-  width: 58px;
-  height: 28px;
+  width: 46px;
+  height: 20px;
   border-radius: 14px;
   background: var(--paper);
   box-shadow: inset 0 0 0 2px var(--ink);
@@ -482,6 +477,18 @@ h1 {
   gap: 4px;
 }
 
+.play-column.is-hint .stage {
+  display: none;
+}
+
+.play-column.is-hint .equation {
+  font-size: 1.7rem;
+}
+
+.play-column.is-hint.is-typing .key {
+  min-height: 40px;
+}
+
 .play-scroll {
   flex: 1 1 auto;
   min-height: 0;
@@ -549,9 +556,18 @@ h1 {
   gap: 4px;
 }
 
+.stars.is-big {
+  gap: 8px;
+}
+
 .star {
   width: 18px;
   height: 18px;
+}
+
+.stars.is-big .star {
+  width: 36px;
+  height: 36px;
 }
 
 .star-line {

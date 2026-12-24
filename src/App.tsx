@@ -68,7 +68,11 @@ export default function App() {
             setSettings({ ...settings, sound: !settings.sound })
           }
           onStop={() => setRound({ ...round, finished: true })}
-          onSelect={(value) => setRound(selectChoice(round, value))}
+          onSelect={(value) => {
+            const next = selectChoice(round, value);
+            if (next.feedback === 'correct' && settings.sound) playCheer();
+            setRound(next);
+          }}
           onDigit={(digit) =>
             setRound(
               pressDigit(
@@ -95,6 +99,7 @@ export default function App() {
         <EndScreen
           labels={labels}
           summary={round.summary}
+          outcomes={round.outcomes}
           onAgain={() => setRound(startRound(settings))}
           onHome={goHome}
         />

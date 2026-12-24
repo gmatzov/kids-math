@@ -13,10 +13,12 @@ export default function ScoreSummary({ labels, summary }: ScoreSummaryProps) {
         <span>{labels.correct}</span>
         <strong>{labels.correctOf(summary.correct, summary.entered)}</strong>
       </p>
-      <p>
-        <span>{labels.answerShown}</span>
-        <strong>{summary.revealed}</strong>
-      </p>
+      {summary.revealed > 0 ? (
+        <p>
+          <span>{labels.answerShown}</span>
+          <strong>{summary.revealed}</strong>
+        </p>
+      ) : null}
     </div>
   );
 }

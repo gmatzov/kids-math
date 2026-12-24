@@ -14,11 +14,11 @@ import { defaultSettings, type Settings } from './types';
 const fixed: Settings = { ...defaultSettings, length: 5 };
 
 describe('four choices in a round', () => {
-  it('does not check until the child presses the answer button', () => {
+  it('checks as soon as a choice is tapped', () => {
     const round = startRound(fixed, () => 0);
     const selected = selectChoice(round, round.equation.answer);
-    expect(selected.status).toBe('answering');
-    expect(selected.feedback).toBe('none');
+    expect(selected.status).toBe('correct');
+    expect(selected.feedback).toBe('correct');
   });
 
   it('shakes and stays put when nothing is selected', () => {
@@ -36,7 +36,7 @@ describe('four choices in a round', () => {
       (choice) => choice !== round.equation.answer,
     );
     expect(wrong).toBeTypeOf('number');
-    const checked = checkAnswer(selectChoice(round, wrong ?? 0));
+    const checked = selectChoice(round, wrong ?? 0);
     expect(checked.equation).toEqual(round.equation);
     expect(checked.choices).toEqual(round.choices);
     expect(checked.status).toBe('answering');
@@ -74,7 +74,7 @@ describe('four choices in a round', () => {
     round = checkAnswer(round);
     expect(round.status).toBe('correct');
     expect(round.feedback).toBe('fixed');
-    expect(round.outcomes[0]).toBe('half');
+    expect(round.outcomes[0]).toBe('correct');
   });
 
   it('stays on the problem after three misses and offers a hint', () => {
@@ -83,14 +83,14 @@ describe('four choices in a round', () => {
       (choice) => choice !== round.equation.answer,
     );
     misses.slice(0, 3).forEach((choice) => {
-      round = checkAnswer(selectChoice(round, choice));
+      round = selectChoice(round, choice);
     });
     expect(round.equation.answer).toBe(0);
     expect(round.status).toBe('answering');
     expect(round.nudge).toBe(true);
     expect(round.summary.correct).toBe(0);
     expect(round.summary.entered).toBe(1);
-    round = checkAnswer(selectChoice(round, 0));
+    round = selectChoice(round, 0);
     expect(round.summary).toMatchObject({
       correct: 1,
       entered: 1,
