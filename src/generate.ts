@@ -1,4 +1,4 @@
-import type { Equation, Operation, Op, RangeLimit } from './types';
+import type { Equation, Operation, Op } from './types';
 
 export function formatEquation(equation: Equation, reveal = false): string {
   const sign = equation.op === 'add' ? '+' : '−';
@@ -15,7 +15,7 @@ function whole(rng: () => number, max: number) {
   return Math.min(max, Math.floor(rng() * (max + 1)));
 }
 
-function oneProblem(range: RangeLimit, op: Op, rng: () => number): Equation {
+function oneProblem(range: number, op: Op, rng: () => number): Equation {
   if (op === 'add') {
     const a = whole(rng, range);
     const b = whole(rng, range - a);
@@ -32,7 +32,7 @@ function pickOp(operation: Operation, rng: () => number): Op {
 }
 
 export function generateProblem(
-  range: RangeLimit,
+  range: number,
   operation: Operation,
   rng: () => number = Math.random,
   previous?: Equation,

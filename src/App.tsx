@@ -12,7 +12,7 @@ import {
   startRound,
   type RoundState,
 } from './round';
-import { digitCap } from './typing';
+import { topicMax } from './topics';
 import EndScreen from './screens/EndScreen';
 import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
@@ -78,8 +78,8 @@ export default function App() {
               pressDigit(
                 round,
                 digit,
-                digitCap(settings.range),
-                settings.range,
+                String(topicMax(settings.topic)).length,
+                topicMax(settings.topic),
               ),
             )
           }

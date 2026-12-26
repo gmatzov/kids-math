@@ -1,7 +1,7 @@
 import type { Language } from './i18n';
 import type { Equation } from './types';
 
-export type HintKind = 'one' | 'ten' | 'hundred' | 'empty';
+export type HintKind = 'one' | 'ten' | 'hundred' | 'thousand' | 'empty';
 
 export type HintToken = {
   kind: HintKind;
@@ -15,7 +15,7 @@ export type HintModel = {
   right: HintToken[];
 };
 
-type Piece = { value: 1 | 10 | 100; gone: boolean };
+type Piece = { value: 1 | 10 | 100 | 1000; gone: boolean };
 
 function toPieces(value: number): Piece[] {
   if (value <= 0) return [];
@@ -26,9 +26,14 @@ function toPieces(value: number): Piece[] {
     }));
   }
   const pieces: Piece[] = [];
-  const hundreds = Math.floor(value / 100);
-  const tens = Math.floor((value % 100) / 10);
-  const ones = value % 10;
+  const thousands = value > 1000 ? Math.floor(value / 1000) : 0;
+  const rest = value - thousands * 1000;
+  const hundreds = Math.floor(rest / 100);
+  const tens = Math.floor((rest % 100) / 10);
+  const ones = rest % 10;
+  for (let index = 0; index < thousands; index += 1) {
+    pieces.push({ value: 1000, gone: false });
+  }
   for (let index = 0; index < hundreds; index += 1) {
     pieces.push({ value: 100, gone: false });
   }
@@ -44,7 +49,14 @@ function toPieces(value: number): Piece[] {
 function asTokens(pieces: Piece[], group: HintToken['group']): HintToken[] {
   if (pieces.length === 0) return [{ kind: 'empty', gone: false, group }];
   return pieces.map((piece) => ({
-    kind: piece.value === 100 ? 'hundred' : piece.value === 10 ? 'ten' : 'one',
+    kind:
+      piece.value === 1000
+        ? 'thousand'
+        : piece.value === 100
+          ? 'hundred'
+          : piece.value === 10
+            ? 'ten'
+            : 'one',
     gone: piece.gone,
     group,
   }));

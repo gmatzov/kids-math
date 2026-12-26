@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
-import Equation from '../components/Equation';
-import HintPicture from '../components/HintPicture';
+import TaskHint from '../components/TaskHint';
+import TaskLine from '../components/TaskLine';
 import NumberPad from '../components/NumberPad';
 import SoundButton from '../components/SoundButton';
 import Stars from '../components/Stars';
 import type { Copy } from '../i18n';
 import { progressText } from '../progress';
 import type { RoundState } from '../round';
+import { topicPrompt } from '../topics';
 import type { Settings } from '../types';
 
 type PlayScreenProps = {
@@ -96,6 +97,7 @@ export default function PlayScreen({
       : 'help';
   const hintOpen = round.hinted || round.status === 'revealed';
   const answerShown = round.status === 'revealed' || round.status === 'correct';
+  const prompt = topicPrompt(settings.topic, settings.language);
 
   return (
     <main className="page">
@@ -129,10 +131,11 @@ export default function PlayScreen({
           {round.total !== null && !hintOpen ? (
             <Stars outcomes={round.outcomes} />
           ) : null}
-          <Equation equation={round.equation} reveal={answerShown} />
+          <TaskLine task={round.task} reveal={answerShown} />
+          {prompt ? <p className="note">{prompt}</p> : null}
           {hintOpen ? (
-            <HintPicture
-              equation={round.equation}
+            <TaskHint
+              task={round.task}
               caption={answerShown ? labels.hereIsTheAnswer : labels.count}
               language={settings.language}
               shown={answerShown}
@@ -150,7 +153,7 @@ export default function PlayScreen({
               choices={round.choices}
               selected={round.selected}
               faded={round.faded}
-              marked={answerShown ? round.equation.answer : null}
+              marked={answerShown ? round.task.answer : null}
               locked={ready}
               onSelect={onSelect}
             />
@@ -160,8 +163,8 @@ export default function PlayScreen({
                 key={round.shake}
                 className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
               >
-                {round.status === 'revealed'
-                  ? round.equation.answer
+                {answerShown
+                  ? round.task.answer
                   : round.typed === ''
                     ? '?'
                     : round.typed}

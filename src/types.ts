@@ -3,6 +3,27 @@ import { defaultLanguage } from './i18n';
 
 export type RangeLimit = 10 | 100 | 1000;
 
+export const topicIds = [
+  'add10',
+  'sub10',
+  'both10',
+  'add20',
+  'sub20',
+  'both20',
+  'tens',
+  'to100',
+  'to1000',
+  'sequence',
+  'missing',
+  'groups',
+  'share',
+  'times',
+  'jump',
+  'to10000',
+] as const;
+
+export type TopicId = (typeof topicIds)[number];
+
 export type Operation = 'add' | 'subtract' | 'both';
 
 export type AnswerMode = 'choices' | 'type';
@@ -19,6 +40,7 @@ export type Equation = {
 };
 
 export type Settings = {
+  topic: TopicId;
   range: RangeLimit;
   operation: Operation;
   answerMode: AnswerMode;
@@ -28,6 +50,7 @@ export type Settings = {
 };
 
 export const defaultSettings: Settings = {
+  topic: 'add10',
   range: 10,
   operation: 'add',
   answerMode: 'choices',

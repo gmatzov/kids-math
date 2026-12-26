@@ -7,7 +7,7 @@ import {
 import type { Language } from '../i18n';
 import type { Equation } from '../types';
 
-const kinds: HintKind[] = ['hundred', 'ten', 'one', 'empty'];
+const kinds: HintKind[] = ['thousand', 'hundred', 'ten', 'one', 'empty'];
 
 function rows(tokens: HintToken[]) {
   return kinds
@@ -43,6 +43,7 @@ function Pile({ tokens }: { tokens: HintToken[] }) {
               className={[
                 'dot',
                 token.kind === 'ten' ? 'is-ten' : '',
+                token.kind === 'thousand' ? 'is-thousand' : '',
                 token.kind === 'hundred' ? 'is-hundred' : '',
                 token.kind === 'empty' ? 'is-empty' : '',
                 token.group === 'b' ? 'is-b' : '',
@@ -57,6 +58,8 @@ function Pile({ tokens }: { tokens: HintToken[] }) {
                     <i key={dot} />
                   ))}
                 </span>
+              ) : token.kind === 'thousand' ? (
+                '1000'
               ) : token.kind === 'hundred' ? (
                 '100'
               ) : null}

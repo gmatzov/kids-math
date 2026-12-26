@@ -330,6 +330,10 @@ h1 {
   color: var(--leaf);
 }
 
+.equation.is-long {
+  font-size: clamp(1.05rem, 5.4cqi, 1.7rem);
+}
+
 .hint-card {
   overflow: hidden;
   display: flex;
@@ -355,6 +359,11 @@ h1 {
 .hint-join.is-stack {
   flex-direction: column;
   gap: 2px;
+}
+
+.hint-join.is-wrap {
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .hint-pile {
@@ -427,6 +436,64 @@ h1 {
   border-radius: 8px;
   background: #e7f6ff;
   font-size: 0.58rem;
+}
+
+.dot.is-thousand {
+  width: 44px;
+  height: 20px;
+  border-radius: 8px;
+  background: #fff4d6;
+  font-size: 0.52rem;
+}
+
+.dot.is-mini {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+
+.mini-group {
+  display: flex;
+  max-width: 78px;
+  padding: 3px;
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+}
+
+.times-grid {
+  display: grid;
+  gap: 2px;
+  justify-content: center;
+}
+
+.note {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--leaf);
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.topic {
+  min-height: 42px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 3px 0 #e0c4a0;
+  font-weight: 700;
+}
+
+.topic.is-on,
+.topic[aria-pressed='true'] {
+  border-color: var(--lemon-edge);
+  background: #fff3c4;
+  box-shadow: 0 3px 0 var(--lemon-edge);
 }
 
 .dot.is-hundred.is-b {

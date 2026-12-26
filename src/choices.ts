@@ -1,4 +1,4 @@
-import type { Equation, RangeLimit } from './types';
+import type { Equation } from './types';
 
 function addCandidate(
   pool: number[],
@@ -24,7 +24,7 @@ function shuffle(values: number[], rng: () => number) {
 
 export function buildChoices(
   equation: Equation,
-  range: RangeLimit,
+  range: number,
   rng: () => number = Math.random,
 ) {
   const { answer } = equation;

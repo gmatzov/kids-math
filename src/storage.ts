@@ -4,7 +4,11 @@ import {
   operations,
   rangeLimits,
   roundLengths,
+  topicIds,
+  type Operation,
+  type RangeLimit,
   type Settings,
+  type TopicId,
 } from './types';
 import { languages, type Language } from './i18n';
 
@@ -14,12 +18,27 @@ function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.some((item) => item === value) ? (value as T) : fallback;
 }
 
+function topicFromOlder(range: RangeLimit, operation: Operation): TopicId {
+  if (range === 1000) return 'to1000';
+  if (range === 100) return 'to100';
+  if (operation === 'subtract') return 'sub10';
+  if (operation === 'both') return 'both10';
+  return 'add10';
+}
+
 export function normalizeSettings(value: unknown): Settings {
   const record =
     value && typeof value === 'object' ? (value as Partial<Settings>) : {};
+  const range = oneOf(record.range, rangeLimits, defaultSettings.range);
+  const operation = oneOf(
+    record.operation,
+    operations,
+    defaultSettings.operation,
+  );
   return {
-    range: oneOf(record.range, rangeLimits, defaultSettings.range),
-    operation: oneOf(record.operation, operations, defaultSettings.operation),
+    topic: oneOf(record.topic, topicIds, topicFromOlder(range, operation)),
+    range,
+    operation,
     answerMode: oneOf(
       record.answerMode,
       answerModes,

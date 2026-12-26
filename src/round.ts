@@ -1,5 +1,6 @@
 import { buildChoices } from './choices';
-import { generateProblem } from './generate';
+import { makeTask, taskEquation, type Task } from './task';
+import { topicMax } from './topics';
 import {
   freshSummary,
   recordAnswer,
@@ -10,6 +11,15 @@ import {
 import { applyDigit, eraseDigit, typedNumber } from './typing';
 import type { AnswerMode, Equation, Settings } from './types';
 
+function choiceAnchor(answer: number): Equation {
+  return { a: answer, b: 0, op: 'add', answer };
+}
+
+function choiceCap(task: Task, settings: Settings) {
+  if (task.kind === 'jump') return 12;
+  return topicMax(settings.topic);
+}
+
 export type Outcome = 'open' | 'correct';
 
 export type Feedback =
@@ -17,6 +27,7 @@ export type Feedback =
 
 export type RoundState = {
   equation: Equation;
+  task: Task;
   choices: number[];
   index: number;
   total: number | null;
@@ -40,13 +51,19 @@ export function startRound(
   settings: Settings,
   rng: () => number = Math.random,
 ): RoundState {
-  const equation = generateProblem(settings.range, settings.operation, rng);
+  const task = makeTask(settings.topic, rng);
+  const equation = taskEquation(task);
   const total = settings.length === 'free' ? null : settings.length;
   return {
     equation,
+    task,
     choices:
       settings.answerMode === 'choices'
-        ? buildChoices(equation, settings.range, rng)
+        ? buildChoices(
+            choiceAnchor(task.answer),
+            choiceCap(task, settings),
+            rng,
+          )
         : [],
     index: 0,
     total,
@@ -135,7 +152,7 @@ export function checkAnswer(state: RoundState): RoundState {
     state.mode === 'type' ? typedNumber(state.typed) : state.selected;
   if (given === null)
     return { ...state, feedback: 'empty', shake: state.shake + 1 };
-  if (given === state.equation.answer) return markCorrect(state);
+  if (given === state.task.answer) return markCorrect(state);
   const wrongs = state.wrongs + 1;
   const missed = {
     ...state,
@@ -165,18 +182,19 @@ export function nextProblem(
   if (state.total !== null && nextIndex >= state.total) {
     return { ...state, finished: true };
   }
-  const equation = generateProblem(
-    settings.range,
-    settings.operation,
-    rng,
-    state.equation,
-  );
+  const task = makeTask(settings.topic, rng);
+  const equation = taskEquation(task);
   return {
     ...state,
     equation,
+    task,
     choices:
       settings.answerMode === 'choices'
-        ? buildChoices(equation, settings.range, rng)
+        ? buildChoices(
+            choiceAnchor(task.answer),
+            choiceCap(task, settings),
+            rng,
+          )
         : [],
     index: nextIndex,
     selected: null,

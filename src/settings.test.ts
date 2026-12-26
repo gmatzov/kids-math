@@ -5,6 +5,7 @@ import { defaultSettings } from './types';
 describe('settings', () => {
   it('starts at up to 10, addition, four choices, five questions, Hebrew, and quiet', () => {
     expect(defaultSettings).toEqual({
+      topic: 'add10',
       range: 10,
       operation: 'add',
       answerMode: 'choices',
@@ -26,6 +27,7 @@ describe('settings', () => {
         extra: true,
       }),
     ).toEqual({
+      topic: 'to100',
       range: 100,
       operation: 'both',
       answerMode: 'type',

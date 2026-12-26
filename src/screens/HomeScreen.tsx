@@ -1,7 +1,8 @@
 import Buddy from '../components/Buddy';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
-import type { Settings } from '../types';
+import { topicLabel } from '../topics';
+import { topicIds, type Settings } from '../types';
 
 type HomeScreenProps = {
   settings: Settings;
@@ -74,28 +75,6 @@ export default function HomeScreen({
         </button>
         <div className="home-settings">
           <OptionRow
-            name="range"
-            label={labels.range}
-            value={settings.range}
-            onPick={(range) => update({ range })}
-            options={[
-              { value: 10, label: labels.upTo10 },
-              { value: 100, label: labels.upTo100 },
-              { value: 1000, label: labels.upTo1000 },
-            ]}
-          />
-          <OptionRow
-            name="operation"
-            label={labels.operation}
-            value={settings.operation}
-            onPick={(operation) => update({ operation })}
-            options={[
-              { value: 'add', label: labels.add },
-              { value: 'subtract', label: labels.subtract },
-              { value: 'both', label: labels.both },
-            ]}
-          />
-          <OptionRow
             name="answer"
             label={labels.answer}
             value={settings.answerMode}
@@ -126,6 +105,24 @@ export default function HomeScreen({
               labels={labels}
               onToggle={() => update({ sound: !settings.sound })}
             />
+          </div>
+          <div className="topic-list">
+            {topicIds.map((topic) => {
+              const label = topicLabel(topic, settings.language);
+              return (
+                <button
+                  key={topic}
+                  type="button"
+                  className={settings.topic === topic ? 'topic is-on' : 'topic'}
+                  aria-pressed={settings.topic === topic}
+                  onClick={() => update({ topic })}
+                >
+                  <span dir={/^[+\d]/.test(label) ? 'ltr' : undefined}>
+                    {label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
