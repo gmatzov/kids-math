@@ -74,7 +74,7 @@ describe('four choices in a round', () => {
     round = checkAnswer(round);
     expect(round.status).toBe('correct');
     expect(round.feedback).toBe('fixed');
-    expect(round.outcomes[0]).toBe('correct');
+    expect(round.outcomes[0]).toBe('half');
   });
 
   it('stays on the problem after three misses and offers a hint', () => {
@@ -91,6 +91,7 @@ describe('four choices in a round', () => {
     expect(round.summary.correct).toBe(0);
     expect(round.summary.entered).toBe(1);
     round = selectChoice(round, 0);
+    expect(round.outcomes[0]).toBe('half');
     expect(round.summary).toMatchObject({
       correct: 1,
       entered: 1,

@@ -30,7 +30,7 @@ function choicesFor(task: Task, settings: Settings, rng: () => number) {
   );
 }
 
-export type Outcome = 'open' | 'correct';
+export type Outcome = 'open' | 'half' | 'correct';
 
 export type Feedback =
   'none' | 'empty' | 'wrong' | 'correct' | 'fixed' | 'revealed';
@@ -138,7 +138,7 @@ export function selectChoice(state: RoundState, value: number): RoundState {
 function markCorrect(state: RoundState): RoundState {
   const fixed = state.wrongs > 0;
   const outcomes = state.outcomes.slice();
-  if (outcomes.length > 0) outcomes[state.index] = 'correct';
+  if (outcomes.length > 0) outcomes[state.index] = fixed ? 'half' : 'correct';
   return {
     ...state,
     status: 'correct',

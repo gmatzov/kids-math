@@ -76,6 +76,22 @@ describe('makeTask', () => {
     expect(falling).toBe(true);
   });
 
+  it('uses a jump of 4 only in the grade 2 sequence', () => {
+    let sawFour = false;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const task = makeTask('sequence2', mulberry32(seed));
+      expect(task.kind).toBe('sequence');
+      if (task.kind !== 'sequence') continue;
+      const filled = task.shown.map((term) =>
+        term === null ? task.answer : term,
+      );
+      const jump = Math.abs(filled[1] - filled[0]);
+      expect([2, 4, 5, 10]).toContain(jump);
+      if (jump === 4) sawFour = true;
+    }
+    expect(sawFour).toBe(true);
+  });
+
   it('asks for a missing part, not the total', () => {
     const task = makeTask('missing', mulberry32(4));
     expect(task.kind).toBe('missing');

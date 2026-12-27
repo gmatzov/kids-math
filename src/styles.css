@@ -491,28 +491,33 @@ h1 {
 }
 
 .grade {
-  min-height: 72px;
-  font-size: 1.45rem;
+  min-height: 46px;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
 .game {
-  min-height: 68px;
+  min-height: 44px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 8px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
 }
 
 .game strong {
   direction: ltr;
   unicode-bidi: isolate;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
+}
+
+.home-settings .setting-options button {
+  min-height: 40px;
 }
 
 .game small {
+  font-size: 0.85rem;
   font-weight: 700;
 }
 
@@ -738,6 +743,10 @@ h1 {
 
 .star-fill {
   fill: var(--lemon);
+}
+
+.star.is-half .star-fill {
+  clip-path: inset(0 50% 0 0);
 }
 
 .score {

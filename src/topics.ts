@@ -32,9 +32,9 @@ export function gradeGames(grade: GradeId): TopicId[] {
         'missing',
       ];
     case '2':
-      return ['to100', 'groups', 'share', 'to1000'];
+      return ['to100', 'sequence2', 'groups', 'to1000'];
     case '3':
-      return ['times', 'jump', 'to10000'];
+      return ['times', 'share', 'jump', 'to10000'];
   }
 }
 
@@ -54,8 +54,8 @@ export function gradeForTopic(topic: TopicId): GradeId {
   }
   if (
     topic === 'to100' ||
+    topic === 'sequence2' ||
     topic === 'groups' ||
-    topic === 'share' ||
     topic === 'to1000'
   ) {
     return '2';
@@ -76,6 +76,7 @@ export function topicExample(topic: TopicId): string {
     to100: '27 + 15',
     to1000: '200 + 300',
     sequence: '2, 4, 6, ?',
+    sequence2: '4, 8, 12, ?',
     missing: '6 + □ = 10',
     groups: '3 × 4',
     share: '12 ÷ 3',
@@ -99,6 +100,7 @@ export function topicLabel(topic: TopicId, language: Language): string {
     to100: 'עד 100',
     to1000: 'עד 1000',
     sequence: 'סדרות',
+    sequence2: 'סדרות',
     missing: 'מספר חסר',
     groups: 'כפולות',
     share: 'חילוק',
@@ -118,6 +120,7 @@ export function topicLabel(topic: TopicId, language: Language): string {
     to100: 'Up to 100',
     to1000: 'Up to 1000',
     sequence: 'Sequences',
+    sequence2: 'Sequences',
     missing: 'Missing number',
     groups: 'Groups',
     share: 'Sharing',
@@ -143,6 +146,7 @@ export function topicMax(topic: TopicId): number {
     case 'tens':
     case 'to100':
     case 'sequence':
+    case 'sequence2':
     case 'jump':
     case 'groups':
     case 'share':
@@ -179,6 +183,7 @@ export function topicPrompt(topic: TopicId, language: Language): string {
   const he: Partial<Record<TopicId, string>> = {
     more: 'איפה יש יותר?',
     sequence: 'מה הבא?',
+    sequence2: 'מה הבא?',
     missing: 'מה חסר?',
     groups: 'כמה ביחד?',
     share: 'כמה בכל קבוצה?',
@@ -187,6 +192,7 @@ export function topicPrompt(topic: TopicId, language: Language): string {
   const en: Partial<Record<TopicId, string>> = {
     more: 'Which has more?',
     sequence: 'What is next?',
+    sequence2: 'What is next?',
     missing: 'What is missing?',
     groups: 'How many altogether?',
     share: 'How many in each group?',

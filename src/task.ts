@@ -46,8 +46,7 @@ function tensTask(rng: () => number): Task {
   return { kind: 'sum', equation, answer: equation.answer };
 }
 
-function sequenceTask(rng: () => number): Task {
-  const jumps = [1, 2, 5, 10];
+function sequenceTask(rng: () => number, jumps = [1, 2, 5, 10]): Task {
   const jump = jumps[Math.floor(rng() * jumps.length)] ?? 1;
   const cap = jump === 1 ? 20 : 100;
   const length = 4;
@@ -160,6 +159,8 @@ export function makeTask(
       return friendlyBig(rng);
     case 'sequence':
       return sequenceTask(rng);
+    case 'sequence2':
+      return sequenceTask(rng, [2, 4, 5, 10]);
     case 'missing':
       return missingTask(rng);
     case 'groups':

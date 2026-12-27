@@ -15,7 +15,7 @@ export default function Stars({
       {outcomes.map((kind, index) => (
         <svg key={index} className={`star is-${kind}`} viewBox="0 0 24 24">
           <path className="star-line" d={starPath} />
-          {kind === 'correct' ? (
+          {kind === 'correct' || kind === 'half' ? (
             <path className="star-fill" d={starPath} />
           ) : null}
         </svg>
