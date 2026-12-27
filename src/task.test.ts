@@ -154,9 +154,43 @@ describe('makeTask', () => {
     expect(tie).toBe(true);
   });
 
+  it('keeps addition to 100 as addition and inside 100', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const task = makeTask('add100', mulberry32(seed));
+      expect(task.kind).toBe('sum');
+      if (task.kind !== 'sum') continue;
+      expect(task.equation.op).toBe('add');
+      inside(task.answer, 100);
+    }
+  });
+
+  it('keeps subtraction to 100 as subtraction', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const task = makeTask('sub100', mulberry32(seed));
+      if (task.kind !== 'sum') continue;
+      expect(task.equation.op).toBe('subtract');
+      expect(task.answer).toBe(task.equation.a - task.equation.b);
+      inside(task.answer, 100);
+    }
+  });
+
+  it('keeps hundreds inside 1000 and on a hundred', () => {
+    for (const topic of ['add1000', 'sub1000', 'both1000'] as const) {
+      for (let seed = 1; seed <= 20; seed += 1) {
+        const task = makeTask(topic, mulberry32(seed));
+        if (task.kind !== 'sum') continue;
+        inside(task.answer, 1000);
+        expect(task.equation.a % 100).toBe(0);
+        expect(task.equation.b % 100).toBe(0);
+        if (topic === 'add1000') expect(task.equation.op).toBe('add');
+        if (topic === 'sub1000') expect(task.equation.op).toBe('subtract');
+      }
+    }
+  });
+
   it('keeps big sums inside 10000', () => {
     for (let seed = 1; seed <= 30; seed += 1) {
-      const task = makeTask('to10000', mulberry32(seed));
+      const task = makeTask('both10000', mulberry32(seed));
       expect(task.kind).toBe('sum');
       if (task.kind !== 'sum') continue;
       inside(task.equation.a, 10000);

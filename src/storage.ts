@@ -22,11 +22,23 @@ function oneOf<T>(value: unknown, allowed: readonly T[], fallback: T): T {
 }
 
 function topicFromOlder(range: RangeLimit, operation: Operation): TopicId {
-  if (range === 1000) return 'to1000';
-  if (range === 100) return 'to100';
+  if (range === 1000) return 'both1000';
+  if (range === 100) return 'both100';
   if (operation === 'subtract') return 'sub10';
   if (operation === 'both') return 'both10';
   return 'add10';
+}
+
+function migrateTopic(value: unknown): unknown {
+  if (value === 'to100') return 'both100';
+  if (value === 'to1000') return 'both1000';
+  if (value === 'to10000') return 'both10000';
+  return value;
+}
+
+function migrateLength(value: unknown): unknown {
+  if (value === 'free') return 10;
+  return value;
 }
 
 export function normalizeSettings(value: unknown): Settings {
@@ -38,7 +50,11 @@ export function normalizeSettings(value: unknown): Settings {
     operations,
     defaultSettings.operation,
   );
-  const topic = oneOf(record.topic, topicIds, topicFromOlder(range, operation));
+  const topic = oneOf(
+    migrateTopic(record.topic),
+    topicIds,
+    topicFromOlder(range, operation),
+  );
   return {
     grade: oneOf<GradeId>(record.grade, gradeIds, gradeForTopic(topic)),
     topic,
@@ -49,7 +65,11 @@ export function normalizeSettings(value: unknown): Settings {
       answerModes,
       defaultSettings.answerMode,
     ),
-    length: oneOf(record.length, roundLengths, defaultSettings.length),
+    length: oneOf(
+      migrateLength(record.length),
+      roundLengths,
+      defaultSettings.length,
+    ),
     language: oneOf<Language>(
       record.language,
       languages,

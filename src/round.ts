@@ -63,7 +63,7 @@ export function startRound(
 ): RoundState {
   const task = makeTask(settings.topic, rng);
   const equation = taskEquation(task);
-  const total = settings.length === 'free' ? null : settings.length;
+  const total = settings.length;
   return {
     equation,
     task,
@@ -157,22 +157,22 @@ export function checkAnswer(state: RoundState): RoundState {
     return { ...state, feedback: 'empty', shake: state.shake + 1 };
   if (given === state.task.answer) return markCorrect(state);
   const wrongs = state.wrongs + 1;
-  const missed = {
+  const missed: RoundState = {
     ...state,
-    feedback: 'wrong' as const,
+    feedback: 'wrong',
     entered: true,
     wrongs,
-    nudge: wrongs >= 3,
+    nudge: wrongs >= 2,
+    faded:
+      state.mode === 'choices'
+        ? [...state.faded, state.selected ?? given]
+        : state.faded,
+    selected: null,
+    shake: state.mode === 'type' ? state.shake + 1 : state.shake,
     summary: recordAnswer(state.summary, false, state.entered),
   };
-  if (state.mode === 'choices') {
-    return {
-      ...missed,
-      faded: [...state.faded, state.selected ?? given],
-      selected: null,
-    };
-  }
-  return { ...missed, shake: state.shake + 1 };
+  if (wrongs >= 3) return revealAnswer(missed);
+  return missed;
 }
 
 export function nextProblem(

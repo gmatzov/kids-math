@@ -29,14 +29,17 @@ describe('settings', () => {
       }),
     ).toEqual({
       grade: '2',
-      topic: 'to100',
+      topic: 'both100',
       range: 100,
       operation: 'both',
       answerMode: 'type',
-      length: 'free',
+      length: 10,
       language: 'en',
       sound: true,
     });
+    expect(
+      normalizeSettings({ topic: 'to10000', length: 'free' }),
+    ).toMatchObject({ topic: 'both10000', length: 10 });
 
     expect(normalizeSettings({ range: 7, length: 12, language: 'fr' })).toEqual(
       defaultSettings,

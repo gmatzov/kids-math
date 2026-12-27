@@ -117,12 +117,13 @@ function jumpTask(rng: () => number): Task {
   };
 }
 
-function friendlyBig(rng: () => number): Task {
-  const roll = rng();
-  const scale = roll < 0.7 ? 1000 : roll < 0.95 ? 100 : 10;
-  const cap = scale === 1000 ? 10 : scale === 100 ? 50 : 20;
-  const op = rng() < 0.5 ? 'add' : 'subtract';
-  const small = generateProblem(cap, op, rng);
+function scaledSum(
+  cap: number,
+  scale: number,
+  operation: 'add' | 'subtract' | 'both',
+  rng: () => number,
+): Task {
+  const small = generateProblem(cap, operation, rng);
   const equation = {
     a: small.a * scale,
     b: small.b * scale,
@@ -130,6 +131,23 @@ function friendlyBig(rng: () => number): Task {
     answer: small.answer * scale,
   };
   return { kind: 'sum', equation, answer: equation.answer };
+}
+
+function hundredsTask(
+  operation: 'add' | 'subtract' | 'both',
+  rng: () => number,
+): Task {
+  return scaledSum(10, 100, operation, rng);
+}
+
+function friendlyBig(
+  operation: 'add' | 'subtract' | 'both',
+  rng: () => number,
+): Task {
+  const roll = rng();
+  const scale = roll < 0.7 ? 1000 : roll < 0.95 ? 100 : 10;
+  const cap = scale === 1000 ? 10 : scale === 100 ? 50 : 20;
+  return scaledSum(cap, scale, operation, rng);
 }
 
 export function makeTask(
@@ -151,12 +169,24 @@ export function makeTask(
       return sumTask(20, 'both', rng);
     case 'tens':
       return tensTask(rng);
-    case 'to100':
+    case 'add100':
+      return sumTask(100, 'add', rng);
+    case 'sub100':
+      return sumTask(100, 'subtract', rng);
+    case 'both100':
       return sumTask(100, 'both', rng);
-    case 'to1000':
-      return sumTask(1000, 'both', rng);
-    case 'to10000':
-      return friendlyBig(rng);
+    case 'add1000':
+      return hundredsTask('add', rng);
+    case 'sub1000':
+      return hundredsTask('subtract', rng);
+    case 'both1000':
+      return hundredsTask('both', rng);
+    case 'add10000':
+      return friendlyBig('add', rng);
+    case 'sub10000':
+      return friendlyBig('subtract', rng);
+    case 'both10000':
+      return friendlyBig('both', rng);
     case 'sequence':
       return sequenceTask(rng);
     case 'sequence2':

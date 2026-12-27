@@ -19,7 +19,6 @@ type PlayScreenProps = {
   round: RoundState;
   onHome: () => void;
   onToggleSound: () => void;
-  onStop: () => void;
   onSelect: (value: number) => void;
   onDigit: (digit: string) => void;
   onErase: () => void;
@@ -34,7 +33,6 @@ export default function PlayScreen({
   round,
   onHome,
   onToggleSound,
-  onStop,
   onSelect,
   onDigit,
   onErase,
@@ -96,7 +94,7 @@ export default function PlayScreen({
     : round.nudge
       ? 'help blink'
       : 'help';
-  const hintOpen = round.hinted || round.status === 'revealed';
+  const hintOpen = round.hinted;
   const answerShown = round.status === 'revealed' || round.status === 'correct';
   const prompt = topicPrompt(settings.topic, settings.language);
   const more = round.task.kind === 'more' ? round.task : null;
@@ -149,7 +147,9 @@ export default function PlayScreen({
           )}
           {!more && prompt ? <p className="note">{prompt}</p> : null}
           {more ? (
-            feedback ? <p className={feedbackClass}>{feedback}</p> : null
+            feedback ? (
+              <p className={feedbackClass}>{feedback}</p>
+            ) : null
           ) : hintOpen ? (
             <TaskHint
               task={round.task}
@@ -222,11 +222,6 @@ export default function PlayScreen({
               >
                 {ready ? labels.next : labels.check}
               </span>
-            </button>
-          ) : null}
-          {settings.length === 'free' ? (
-            <button type="button" className="stop" onClick={onStop}>
-              {labels.stop}
             </button>
           ) : null}
         </div>

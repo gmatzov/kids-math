@@ -1,7 +1,14 @@
 import Buddy from '../components/Buddy';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
-import { gradeGames, gradeLabel, topicExample, topicLabel } from '../topics';
+import {
+  capLabel,
+  gradeLabel,
+  gradeMenu,
+  topicExample,
+  topicLabel,
+  topicSign,
+} from '../topics';
 import { gradeIds, type GradeId, type Settings, type TopicId } from '../types';
 
 type HomeScreenProps = {
@@ -124,9 +131,9 @@ export default function HomeScreen({
             value={settings.length}
             onPick={(length) => update({ length })}
             options={[
-              { value: 'free', label: labels.free },
               { value: 5, label: '5' },
               { value: 10, label: '10' },
+              { value: 20, label: '20' },
             ]}
           />
           <div className="tool-row">
@@ -137,17 +144,38 @@ export default function HomeScreen({
             />
           </div>
           <div className="game-list">
-            {gradeGames(settings.grade).map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                className="game"
-                onClick={() => onPlay(topic)}
-              >
-                <strong>{topicExample(topic)}</strong>
-                <small>{topicLabel(topic, settings.language)}</small>
-              </button>
-            ))}
+            {gradeMenu(settings.grade).map((entry) =>
+              entry.kind === 'band' ? (
+                <div key={entry.cap} className="band">
+                  <span className="band-title">
+                    {capLabel(entry.cap, settings.language)}
+                  </span>
+                  <div className="band-actions">
+                    {entry.topics.map((topic) => (
+                      <button
+                        key={topic}
+                        type="button"
+                        className="band-action"
+                        aria-label={`${capLabel(entry.cap, settings.language)} ${topicLabel(topic, settings.language)}`}
+                        onClick={() => onPlay(topic)}
+                      >
+                        <span dir="ltr">{topicSign(topic)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <button
+                  key={entry.topic}
+                  type="button"
+                  className="game"
+                  onClick={() => onPlay(entry.topic)}
+                >
+                  <strong>{topicExample(entry.topic)}</strong>
+                  <small>{topicLabel(entry.topic, settings.language)}</small>
+                </button>
+              ),
+            )}
           </div>
         </div>
       </div>

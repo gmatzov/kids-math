@@ -286,8 +286,7 @@ h1 {
   color: var(--ink);
 }
 
-.speaker svg,
-.flag svg {
+.speaker svg {
   display: block;
   width: 100%;
   height: auto;
@@ -298,20 +297,25 @@ h1 {
   top: 8px;
   right: 8px;
   z-index: 2;
-  width: 44px;
-  height: 44px;
-  padding: 4px;
-  display: grid;
-  place-items: center;
+  width: auto;
+  height: 40px;
+  padding: 4px 10px 4px 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   border: 2px solid var(--line);
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--paper);
   box-shadow: 0 3px 0 #e0c4a0;
-  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .flag svg {
-  width: 34px;
+  width: 32px;
+  height: 20px;
+  border-radius: 3px;
 }
 
 .nums,
@@ -478,7 +482,7 @@ h1 {
 .grade-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .grade,
@@ -519,6 +523,48 @@ h1 {
 .game small {
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 3px 0 #e0c4a0;
+}
+
+.band-title {
+  padding-inline: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.band-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.band-action {
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: #fff8ec;
+  box-shadow: 0 2px 0 #e0c4a0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.band-action:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #e0c4a0;
 }
 
 .more {
@@ -726,13 +772,42 @@ h1 {
 }
 
 .star {
-  width: 18px;
-  height: 18px;
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 .stars.is-big .star {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+}
+
+.star > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.star-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.star-half svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 200%;
+  height: 100%;
+  max-width: none;
 }
 
 .star-line {
@@ -743,10 +818,8 @@ h1 {
 
 .star-fill {
   fill: var(--lemon);
-}
-
-.star.is-half .star-fill {
-  clip-path: inset(0 50% 0 0);
+  stroke: #e09a12;
+  stroke-width: 1.2;
 }
 
 .score {

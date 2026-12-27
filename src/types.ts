@@ -16,8 +16,12 @@ export const topicIds = [
   'sub20',
   'both20',
   'tens',
-  'to100',
-  'to1000',
+  'add100',
+  'sub100',
+  'both100',
+  'add1000',
+  'sub1000',
+  'both1000',
   'sequence',
   'sequence2',
   'missing',
@@ -25,7 +29,9 @@ export const topicIds = [
   'share',
   'times',
   'jump',
-  'to10000',
+  'add10000',
+  'sub10000',
+  'both10000',
 ] as const;
 
 export type TopicId = (typeof topicIds)[number];
@@ -34,7 +40,7 @@ export type Operation = 'add' | 'subtract' | 'both';
 
 export type AnswerMode = 'choices' | 'type';
 
-export type RoundLength = 'free' | 5 | 10;
+export type RoundLength = 5 | 10 | 20;
 
 export type Op = 'add' | 'subtract';
 
@@ -73,4 +79,4 @@ export const operations: Operation[] = ['add', 'subtract', 'both'];
 
 export const answerModes: AnswerMode[] = ['choices', 'type'];
 
-export const roundLengths: RoundLength[] = ['free', 5, 10];
+export const roundLengths: RoundLength[] = [5, 10, 20];

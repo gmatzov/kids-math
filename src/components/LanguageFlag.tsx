@@ -3,15 +3,18 @@ import type { Language } from '../i18n';
 type LanguageFlagProps = {
   language: Language;
   label: string;
+  word: string;
   onToggle: () => void;
 };
 
-function EnglishFlag() {
+function BritainFlag() {
   return (
-    <svg viewBox="0 0 300 180" aria-hidden="true">
-      <rect width="300" height="180" fill="#ffffff" />
-      <rect x="132" width="36" height="180" fill="#ce1126" />
-      <rect y="72" width="300" height="36" fill="#ce1126" />
+    <svg viewBox="0 0 60 30" aria-hidden="true">
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0 0 L60 30 M60 0 L0 30" stroke="#ffffff" strokeWidth="6" />
+      <path d="M0 0 L60 30 M60 0 L0 30" stroke="#C8102E" strokeWidth="3" />
+      <path d="M30 0 V30 M0 15 H60" stroke="#ffffff" strokeWidth="10" />
+      <path d="M30 0 V30 M0 15 H60" stroke="#C8102E" strokeWidth="6" />
     </svg>
   );
 }
@@ -39,16 +42,18 @@ function IsraelFlag() {
 export default function LanguageFlag({
   language,
   label,
+  word,
   onToggle,
 }: LanguageFlagProps) {
   return (
     <button
       type="button"
       className="flag"
-      aria-label={label}
+      aria-label={`${word}, ${label}`}
       onClick={onToggle}
     >
-      {language === 'he' ? <EnglishFlag /> : <IsraelFlag />}
+      {language === 'he' ? <BritainFlag /> : <IsraelFlag />}
+      <span>{word}</span>
     </button>
   );
 }

@@ -77,25 +77,37 @@ describe('four choices in a round', () => {
     expect(round.outcomes[0]).toBe('half');
   });
 
-  it('stays on the problem after three misses and offers a hint', () => {
+  it('fills half a star when a wrong choice is fixed', () => {
+    let round = startRound(fixed, () => 0);
+    const wrong = round.choices.find(
+      (choice) => choice !== round.equation.answer,
+    );
+    round = selectChoice(round, wrong ?? 1);
+    expect(round.outcomes[0]).toBe('open');
+    round = selectChoice(round, round.equation.answer);
+    expect(round.feedback).toBe('fixed');
+    expect(round.outcomes[0]).toBe('half');
+  });
+
+  it('shows the answer after three misses and leaves the star empty', () => {
     let round = startRound(fixed, () => 0);
     const misses = round.choices.filter(
       (choice) => choice !== round.equation.answer,
     );
-    misses.slice(0, 3).forEach((choice) => {
+    misses.slice(0, 2).forEach((choice) => {
       round = selectChoice(round, choice);
     });
-    expect(round.equation.answer).toBe(0);
     expect(round.status).toBe('answering');
     expect(round.nudge).toBe(true);
-    expect(round.summary.correct).toBe(0);
-    expect(round.summary.entered).toBe(1);
-    round = selectChoice(round, 0);
-    expect(round.outcomes[0]).toBe('half');
+    expect(round.outcomes[0]).toBe('open');
+    round = selectChoice(round, misses[2] ?? 1);
+    expect(round.status).toBe('revealed');
+    expect(round.feedback).toBe('revealed');
+    expect(round.outcomes[0]).toBe('open');
     expect(round.summary).toMatchObject({
-      correct: 1,
+      correct: 0,
       entered: 1,
-      revealed: 0,
+      revealed: 1,
     });
   });
 

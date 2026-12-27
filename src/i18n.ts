@@ -52,6 +52,7 @@ export type Copy = {
   soundOn: string;
   soundOff: string;
   switchTo: string;
+  languageWord: string;
   smaller: (top: number, bottom: number) => string;
   questionOf: (current: number, total: number) => string;
   questionOnly: (current: number) => string;
@@ -107,6 +108,7 @@ export const copy: Record<Language, Copy> = {
     soundOn: 'הקול דולק',
     soundOff: 'הקול כבוי',
     switchTo: 'English',
+    languageWord: 'שפה',
     smaller: (top, bottom) => `${top} קטן מ-${bottom}, צריך לפרוט`,
     questionOf: (current, total) => `${current} מתוך ${total}`,
     questionOnly: (current) => `תרגיל ${current}`,
@@ -160,6 +162,7 @@ export const copy: Record<Language, Copy> = {
     soundOn: 'Sound on',
     soundOff: 'Sound off',
     switchTo: 'עברית',
+    languageWord: 'Language',
     smaller: (top, bottom) => `${top} is smaller than ${bottom}, Trade`,
     questionOf: (current, total) => `${current} of ${total}`,
     questionOnly: (current) => `Question ${current}`,

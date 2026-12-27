@@ -48,6 +48,21 @@ export default function App() {
     setRound(startRound(next));
   }
 
+  function changeRound(update: (current: RoundState) => RoundState) {
+    setRound((current) => {
+      if (!current) return current;
+      const next = update(current);
+      if (
+        next.feedback === 'correct' &&
+        current.status === 'answering' &&
+        settings.sound
+      ) {
+        playCheer();
+      }
+      return next;
+    });
+  }
+
   const screen = round?.finished ? 'done' : round ? 'play' : place;
 
   return (
@@ -55,6 +70,7 @@ export default function App() {
       <LanguageFlag
         language={settings.language}
         label={labels.switchTo}
+        word={labels.languageWord}
         onToggle={() =>
           setSettings({
             ...settings,
@@ -82,32 +98,29 @@ export default function App() {
           onToggleSound={() =>
             setSettings({ ...settings, sound: !settings.sound })
           }
-          onStop={() => setRound({ ...round, finished: true })}
-          onSelect={(value) => {
-            const next = selectChoice(round, value);
-            if (next.feedback === 'correct' && settings.sound) playCheer();
-            setRound(next);
-          }}
+          onSelect={(value) =>
+            changeRound((current) => selectChoice(current, value))
+          }
           onDigit={(digit) =>
-            setRound(
+            changeRound((current) =>
               pressDigit(
-                round,
+                current,
                 digit,
                 String(topicMax(settings.topic)).length,
                 topicMax(settings.topic),
               ),
             )
           }
-          onErase={() => setRound(pressErase(round))}
+          onErase={() => changeRound((current) => pressErase(current))}
           onHint={() =>
-            setRound(round.hinted ? revealAnswer(round) : showHint(round))
+            changeRound((current) =>
+              current.hinted ? revealAnswer(current) : showHint(current),
+            )
           }
-          onCheck={() => {
-            const next = checkAnswer(round);
-            if (next.feedback === 'correct' && settings.sound) playCheer();
-            setRound(next);
-          }}
-          onNext={() => setRound(nextProblem(round, settings))}
+          onCheck={() => changeRound((current) => checkAnswer(current))}
+          onNext={() =>
+            changeRound((current) => nextProblem(current, settings))
+          }
         />
       ) : null}
       {screen === 'done' && round ? (

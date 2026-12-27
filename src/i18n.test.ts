@@ -38,5 +38,7 @@ describe('labels', () => {
     expect(copy.en.noTens).toBe('No tens, trade from the hundreds');
     expect(copy.he.switchTo).toBe('English');
     expect(copy.en.switchTo).toBe('עברית');
+    expect(copy.he.languageWord).toBe('שפה');
+    expect(copy.en.languageWord).toBe('Language');
   });
 });
