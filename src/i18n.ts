@@ -40,6 +40,8 @@ export type Copy = {
   answerShown: string;
   again: string;
   home: string;
+  hintsUsed: string;
+  same: string;
   question: string;
   nothing: string;
   hundreds: string;
@@ -68,7 +70,7 @@ export const copy: Record<Language, Copy> = {
     subtract: '− חיסור',
     both: '+ −',
     answer: 'תשובה',
-    choices: 'בחירה',
+    choices: 'אמריקאי',
     fourChoices: '4',
     type: 'מקלדת',
     length: 'כמה',
@@ -92,7 +94,9 @@ export const copy: Record<Language, Copy> = {
     pictureHint: 'ספרו',
     answerShown: 'עזרה',
     again: 'עוד סבב',
-    home: 'בית',
+    home: 'חזור',
+    hintsUsed: 'רמזים',
+    same: 'שווה',
     question: 'תרגיל',
     nothing: 'כלום',
     hundreds: 'מאות',
@@ -143,7 +147,9 @@ export const copy: Record<Language, Copy> = {
     pictureHint: 'Count',
     answerShown: 'Help',
     again: 'Again',
-    home: 'Home',
+    home: 'Back',
+    hintsUsed: 'Hints',
+    same: 'Same',
     question: 'Question',
     nothing: 'Nothing',
     hundreds: 'Hundreds',

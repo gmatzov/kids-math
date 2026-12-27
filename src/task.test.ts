@@ -118,6 +118,26 @@ describe('makeTask', () => {
     }
   });
 
+  it('compares two groups up to 10, including a tie', () => {
+    let tie = false;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const task = makeTask('more', mulberry32(seed));
+      expect(task.kind).toBe('more');
+      if (task.kind !== 'more') continue;
+      inside(task.left, 10);
+      inside(task.right, 10);
+      if (task.left === task.right) {
+        tie = true;
+        expect(task.answer).toBe(2);
+      } else if (task.left > task.right) {
+        expect(task.answer).toBe(0);
+      } else {
+        expect(task.answer).toBe(1);
+      }
+    }
+    expect(tie).toBe(true);
+  });
+
   it('keeps big sums inside 10000', () => {
     for (let seed = 1; seed <= 30; seed += 1) {
       const task = makeTask('to10000', mulberry32(seed));

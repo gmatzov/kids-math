@@ -1,8 +1,94 @@
 import type { Language } from './i18n';
-import type { Operation, TopicId } from './types';
+import type { GradeId, Operation, TopicId } from './types';
+
+export function gradeLabel(grade: GradeId, language: Language): string {
+  const he: Record<GradeId, string> = {
+    k: 'גן חובה',
+    '1': 'כיתה א׳',
+    '2': 'כיתה ב׳',
+    '3': 'כיתה ג׳',
+  };
+  const en: Record<GradeId, string> = {
+    k: 'Kindergarten',
+    '1': 'Grade 1',
+    '2': 'Grade 2',
+    '3': 'Grade 3',
+  };
+  return language === 'he' ? he[grade] : en[grade];
+}
+
+export function gradeGames(grade: GradeId): TopicId[] {
+  switch (grade) {
+    case 'k':
+      return ['more', 'add10'];
+    case '1':
+      return [
+        'add10',
+        'sub10',
+        'add20',
+        'sub20',
+        'tens',
+        'sequence',
+        'missing',
+      ];
+    case '2':
+      return ['to100', 'groups', 'share', 'to1000'];
+    case '3':
+      return ['times', 'jump', 'to10000'];
+  }
+}
+
+export function gradeForTopic(topic: TopicId): GradeId {
+  if (topic === 'more' || topic === 'add10') return 'k';
+  if (
+    topic === 'sub10' ||
+    topic === 'both10' ||
+    topic === 'add20' ||
+    topic === 'sub20' ||
+    topic === 'both20' ||
+    topic === 'tens' ||
+    topic === 'sequence' ||
+    topic === 'missing'
+  ) {
+    return '1';
+  }
+  if (
+    topic === 'to100' ||
+    topic === 'groups' ||
+    topic === 'share' ||
+    topic === 'to1000'
+  ) {
+    return '2';
+  }
+  return '3';
+}
+
+export function topicExample(topic: TopicId): string {
+  const examples: Record<TopicId, string> = {
+    more: '●● · ●●●',
+    add10: '3 + 2',
+    sub10: '8 − 2',
+    both10: '4 + 3',
+    add20: '8 + 5',
+    sub20: '13 − 5',
+    both20: '8 + 5',
+    tens: '30 + 40',
+    to100: '27 + 15',
+    to1000: '200 + 300',
+    sequence: '2, 4, 6, ?',
+    missing: '6 + □ = 10',
+    groups: '3 × 4',
+    share: '12 ÷ 3',
+    times: '7 × 8',
+    jump: '64, 66, 68',
+    to10000: '3000 + 2000',
+  };
+  return examples[topic];
+}
 
 export function topicLabel(topic: TopicId, language: Language): string {
   const he: Record<TopicId, string> = {
+    more: 'איפה יש יותר',
     add10: 'חיבור עד 10',
     sub10: 'חיסור עד 10',
     both10: '+ − עד 10',
@@ -21,6 +107,7 @@ export function topicLabel(topic: TopicId, language: Language): string {
     to10000: 'עד 10000',
   };
   const en: Record<TopicId, string> = {
+    more: 'Which has more',
     add10: 'Add to 10',
     sub10: 'Subtract to 10',
     both10: '+ − to 10',
@@ -43,6 +130,7 @@ export function topicLabel(topic: TopicId, language: Language): string {
 
 export function topicMax(topic: TopicId): number {
   switch (topic) {
+    case 'more':
     case 'add10':
     case 'sub10':
     case 'both10':
@@ -89,6 +177,7 @@ export function topicOperation(topic: TopicId): Operation | null {
 
 export function topicPrompt(topic: TopicId, language: Language): string {
   const he: Partial<Record<TopicId, string>> = {
+    more: 'איפה יש יותר?',
     sequence: 'מה הבא?',
     missing: 'מה חסר?',
     groups: 'כמה ביחד?',
@@ -96,6 +185,7 @@ export function topicPrompt(topic: TopicId, language: Language): string {
     jump: 'מה הקפיצה?',
   };
   const en: Partial<Record<TopicId, string>> = {
+    more: 'Which has more?',
     sequence: 'What is next?',
     missing: 'What is missing?',
     groups: 'How many altogether?',

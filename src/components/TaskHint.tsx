@@ -73,6 +73,7 @@ export default function TaskHint({
       </div>
     );
   }
+  if (task.kind === 'more') return null;
   if (task.a === 0 || task.b === 0) {
     return (
       <div className="hint-card">

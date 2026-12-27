@@ -7,7 +7,7 @@ describe('labels', () => {
     expect(copy.en.title).toBe("Let's play");
     expect(copy.he.go).toBe('יאללה');
     expect(copy.en.go).toBe('Come on');
-    expect(copy.he.choices).toBe('בחירה');
+    expect(copy.he.choices).toBe('אמריקאי');
     expect(copy.he.fourChoices).toBe('4');
     expect(copy.en.choices).toBe('Choice');
     expect(copy.en.fourChoices).toBe('4');
@@ -17,8 +17,10 @@ describe('labels', () => {
     expect(copy.en.length).toBe('How many');
     expect(copy.he.add).toBe('+ חיבור');
     expect(copy.he.subtract).toBe('− חיסור');
-    expect(copy.he.home).toBe('בית');
-    expect(copy.en.home).toBe('Home');
+    expect(copy.he.home).toBe('חזור');
+    expect(copy.en.home).toBe('Back');
+    expect(copy.he.hintsUsed).toBe('רמזים');
+    expect(copy.he.same).toBe('שווה');
     expect(copy.he.hint).toBe('רמז');
     expect(copy.he.show).toBe('הצג תשובה');
     expect(copy.he.type).toBe('מקלדת');

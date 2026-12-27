@@ -20,6 +20,16 @@ function choiceCap(task: Task, settings: Settings) {
   return topicMax(settings.topic);
 }
 
+function choicesFor(task: Task, settings: Settings, rng: () => number) {
+  if (task.kind === 'more') return [0, 1, 2];
+  if (settings.answerMode !== 'choices') return [];
+  return buildChoices(
+    choiceAnchor(task.answer),
+    choiceCap(task, settings),
+    rng,
+  );
+}
+
 export type Outcome = 'open' | 'correct';
 
 export type Feedback =
@@ -57,14 +67,7 @@ export function startRound(
   return {
     equation,
     task,
-    choices:
-      settings.answerMode === 'choices'
-        ? buildChoices(
-            choiceAnchor(task.answer),
-            choiceCap(task, settings),
-            rng,
-          )
-        : [],
+    choices: choicesFor(task, settings, rng),
     index: 0,
     total,
     selected: null,
@@ -74,7 +77,7 @@ export function startRound(
     outcomes: total === null ? [] : Array.from({ length: total }, () => 'open'),
     finished: false,
     shake: 0,
-    mode: settings.answerMode,
+    mode: task.kind === 'more' ? 'choices' : settings.answerMode,
     typed: '',
     entered: false,
     wrongs: 0,
@@ -188,14 +191,7 @@ export function nextProblem(
     ...state,
     equation,
     task,
-    choices:
-      settings.answerMode === 'choices'
-        ? buildChoices(
-            choiceAnchor(task.answer),
-            choiceCap(task, settings),
-            rng,
-          )
-        : [],
+    choices: choicesFor(task, settings, rng),
     index: nextIndex,
     selected: null,
     faded: [],

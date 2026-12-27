@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Buddy from '../components/Buddy';
 import ChoiceButtons from '../components/ChoiceButtons';
+import MoreQuestion from '../components/MoreQuestion';
 import TaskHint from '../components/TaskHint';
 import TaskLine from '../components/TaskLine';
 import NumberPad from '../components/NumberPad';
@@ -98,6 +99,7 @@ export default function PlayScreen({
   const hintOpen = round.hinted || round.status === 'revealed';
   const answerShown = round.status === 'revealed' || round.status === 'correct';
   const prompt = topicPrompt(settings.topic, settings.language);
+  const more = round.task.kind === 'more' ? round.task : null;
 
   return (
     <main className="page">
@@ -131,9 +133,24 @@ export default function PlayScreen({
           {round.total !== null && !hintOpen ? (
             <Stars outcomes={round.outcomes} />
           ) : null}
-          <TaskLine task={round.task} reveal={answerShown} />
-          {prompt ? <p className="note">{prompt}</p> : null}
-          {hintOpen ? (
+          {more ? (
+            <MoreQuestion
+              task={more}
+              prompt={prompt}
+              sameLabel={labels.same}
+              hinted={hintOpen}
+              shown={answerShown}
+              faded={round.faded}
+              locked={ready}
+              onSelect={onSelect}
+            />
+          ) : (
+            <TaskLine task={round.task} reveal={answerShown} />
+          )}
+          {!more && prompt ? <p className="note">{prompt}</p> : null}
+          {more ? (
+            feedback ? <p className={feedbackClass}>{feedback}</p> : null
+          ) : hintOpen ? (
             <TaskHint
               task={round.task}
               caption={answerShown ? labels.hereIsTheAnswer : labels.count}
@@ -148,7 +165,7 @@ export default function PlayScreen({
           {round.nudge && !hintOpen ? (
             <p className="nudge">{labels.tryHint}</p>
           ) : null}
-          {round.mode === 'choices' ? (
+          {more ? null : round.mode === 'choices' ? (
             <ChoiceButtons
               choices={round.choices}
               selected={round.selected}
@@ -187,7 +204,13 @@ export default function PlayScreen({
           >
             {round.hinted ? labels.show : labels.hint}
           </button>
-          {round.mode === 'type' || ready ? (
+          {more ? (
+            ready ? (
+              <button type="button" className={actionClass} onClick={onNext}>
+                {labels.next}
+              </button>
+            ) : null
+          ) : round.mode === 'type' || ready ? (
             <button
               type="button"
               className={actionClass}

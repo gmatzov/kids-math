@@ -18,11 +18,12 @@ import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
 import { playCheer } from './sound';
 import { loadSettings, saveSettings } from './storage';
-import type { Settings } from './types';
+import type { GradeId, Settings, TopicId } from './types';
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const [round, setRound] = useState<RoundState | null>(null);
+  const [place, setPlace] = useState<'grades' | 'grade'>('grades');
   const labels = text(settings.language);
 
   useEffect(() => {
@@ -32,11 +33,22 @@ export default function App() {
     saveSettings(settings);
   }, [labels.title, settings]);
 
-  function goHome() {
+  function leaveRound() {
     setRound(null);
   }
 
-  const screen = round?.finished ? 'done' : round ? 'play' : 'home';
+  function openGrade(grade: GradeId) {
+    setSettings({ ...settings, grade });
+    setPlace('grade');
+  }
+
+  function playTopic(topic: TopicId) {
+    const next = { ...settings, topic };
+    setSettings(next);
+    setRound(startRound(next));
+  }
+
+  const screen = round?.finished ? 'done' : round ? 'play' : place;
 
   return (
     <>
@@ -50,12 +62,15 @@ export default function App() {
           })
         }
       />
-      {screen === 'home' ? (
+      {screen === 'grades' || screen === 'grade' ? (
         <HomeScreen
           settings={settings}
           labels={labels}
+          place={screen}
           onChange={setSettings}
-          onStart={() => setRound(startRound(settings))}
+          onOpenGrade={openGrade}
+          onBack={() => setPlace('grades')}
+          onPlay={playTopic}
         />
       ) : null}
       {screen === 'play' && round ? (
@@ -63,7 +78,7 @@ export default function App() {
           settings={settings}
           labels={labels}
           round={round}
-          onHome={goHome}
+          onHome={leaveRound}
           onToggleSound={() =>
             setSettings({ ...settings, sound: !settings.sound })
           }
@@ -101,7 +116,7 @@ export default function App() {
           summary={round.summary}
           outcomes={round.outcomes}
           onAgain={() => setRound(startRound(settings))}
-          onHome={goHome}
+          onHome={leaveRound}
         />
       ) : null}
     </>

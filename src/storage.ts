@@ -4,12 +4,15 @@ import {
   operations,
   rangeLimits,
   roundLengths,
+  gradeIds,
   topicIds,
+  type GradeId,
   type Operation,
   type RangeLimit,
   type Settings,
   type TopicId,
 } from './types';
+import { gradeForTopic } from './topics';
 import { languages, type Language } from './i18n';
 
 const storageKey = 'kids-math-settings';
@@ -35,8 +38,10 @@ export function normalizeSettings(value: unknown): Settings {
     operations,
     defaultSettings.operation,
   );
+  const topic = oneOf(record.topic, topicIds, topicFromOlder(range, operation));
   return {
-    topic: oneOf(record.topic, topicIds, topicFromOlder(range, operation)),
+    grade: oneOf<GradeId>(record.grade, gradeIds, gradeForTopic(topic)),
+    topic,
     range,
     operation,
     answerMode: oneOf(

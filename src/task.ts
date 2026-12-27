@@ -13,7 +13,12 @@ export type Task =
   | { kind: 'groups'; groups: number; size: number; answer: number }
   | { kind: 'share'; total: number; parts: number; answer: number }
   | { kind: 'times'; a: number; b: number; answer: number }
-  | { kind: 'jump'; shown: number[]; answer: number };
+  | { kind: 'jump'; shown: number[]; answer: number }
+  | { kind: 'more'; left: number; right: number; answer: number };
+
+export const moreLeft = 0;
+export const moreRight = 1;
+export const moreSame = 2;
 
 function whole(rng: () => number, max: number) {
   if (max <= 0) return 0;
@@ -82,6 +87,18 @@ function shareTask(rng: () => number): Task {
   const parts = partsChoices[Math.floor(rng() * partsChoices.length)] ?? 2;
   const each = 1 + Math.floor(rng() * (parts >= 10 ? 2 : 5));
   return { kind: 'share', total: parts * each, parts, answer: each };
+}
+
+function moreTask(rng: () => number): Task {
+  let left = whole(rng, 10);
+  let right = rng() < 0.25 ? left : whole(rng, 10);
+  if (left === 0 && right === 0) {
+    left = 1 + Math.floor(rng() * 4);
+    right = left;
+  }
+  const answer =
+    left === right ? moreSame : left > right ? moreLeft : moreRight;
+  return { kind: 'more', left, right, answer };
 }
 
 function timesTask(rng: () => number): Task {
@@ -153,10 +170,15 @@ export function makeTask(
       return timesTask(rng);
     case 'jump':
       return jumpTask(rng);
+    case 'more':
+      return moreTask(rng);
   }
 }
 
 export function taskEquation(task: Task): Equation {
+  if (task.kind === 'more') {
+    return { a: task.left, b: 0, op: 'add', answer: task.left };
+  }
   if (task.kind === 'sum' || task.kind === 'missing') return task.equation;
   return { a: task.answer, b: 0, op: 'add', answer: task.answer };
 }

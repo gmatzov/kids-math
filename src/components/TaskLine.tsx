@@ -75,5 +75,6 @@ export default function TaskLine({
       />
     );
   }
+  if (task.kind === 'more') return null;
   return <Line text={formatEquation(task.equation, reveal)} reveal={reveal} />;
 }

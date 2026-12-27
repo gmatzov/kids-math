@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   allClean,
   freshSummary,
+  hintsUsed,
   recordAnswer,
   recordPicture,
   recordReveal,
@@ -25,6 +26,8 @@ describe('score', () => {
     expect(shown.correct).toBe(0);
     expect(shown.pictureHints).toBe(1);
     expect(shown.revealed).toBe(1);
+    expect(hintsUsed(shown)).toBe(2);
+    expect(hintsUsed(freshSummary)).toBe(0);
     expect(shown.entered).toBe(1);
     expect(recordReveal(shown, true, true)).toEqual(shown);
   });

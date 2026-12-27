@@ -3,7 +3,12 @@ import { defaultLanguage } from './i18n';
 
 export type RangeLimit = 10 | 100 | 1000;
 
+export const gradeIds = ['k', '1', '2', '3'] as const;
+
+export type GradeId = (typeof gradeIds)[number];
+
 export const topicIds = [
+  'more',
   'add10',
   'sub10',
   'both10',
@@ -40,6 +45,7 @@ export type Equation = {
 };
 
 export type Settings = {
+  grade: GradeId;
   topic: TopicId;
   range: RangeLimit;
   operation: Operation;
@@ -50,6 +56,7 @@ export type Settings = {
 };
 
 export const defaultSettings: Settings = {
+  grade: 'k',
   topic: 'add10',
   range: 10,
   operation: 'add',

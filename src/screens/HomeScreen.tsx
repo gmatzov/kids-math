@@ -1,14 +1,17 @@
 import Buddy from '../components/Buddy';
 import SoundButton from '../components/SoundButton';
 import type { Copy } from '../i18n';
-import { topicLabel } from '../topics';
-import { topicIds, type Settings } from '../types';
+import { gradeGames, gradeLabel, topicExample, topicLabel } from '../topics';
+import { gradeIds, type GradeId, type Settings, type TopicId } from '../types';
 
 type HomeScreenProps = {
   settings: Settings;
   labels: Copy;
+  place: 'grades' | 'grade';
   onChange: (settings: Settings) => void;
-  onStart: () => void;
+  onOpenGrade: (grade: GradeId) => void;
+  onBack: () => void;
+  onPlay: (topic: TopicId) => void;
 };
 
 type Option<T extends string | number> = {
@@ -58,21 +61,48 @@ function OptionRow<T extends string | number>({
 export default function HomeScreen({
   settings,
   labels,
+  place,
   onChange,
-  onStart,
+  onOpenGrade,
+  onBack,
+  onPlay,
 }: HomeScreenProps) {
   function update(patch: Partial<Settings>) {
     onChange({ ...settings, ...patch });
   }
 
+  if (place === 'grades') {
+    return (
+      <main className="page">
+        <div className="column">
+          <h1>{labels.title}</h1>
+          <Buddy name="capybara" />
+          <div className="grade-list">
+            {gradeIds.map((grade) => (
+              <button
+                key={grade}
+                type="button"
+                className="grade"
+                onClick={() => onOpenGrade(grade)}
+              >
+                {gradeLabel(grade, settings.language)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="page">
       <div className="column">
-        <h1>{labels.title}</h1>
-        <Buddy name="capybara" />
-        <button type="button" className="go" onClick={onStart}>
-          {labels.go}
-        </button>
+        <div className="play-tools">
+          <button type="button" className="back" onClick={onBack}>
+            {labels.home}
+          </button>
+        </div>
+        <h1>{gradeLabel(settings.grade, settings.language)}</h1>
         <div className="home-settings">
           <OptionRow
             name="answer"
@@ -106,23 +136,18 @@ export default function HomeScreen({
               onToggle={() => update({ sound: !settings.sound })}
             />
           </div>
-          <div className="topic-list">
-            {topicIds.map((topic) => {
-              const label = topicLabel(topic, settings.language);
-              return (
-                <button
-                  key={topic}
-                  type="button"
-                  className={settings.topic === topic ? 'topic is-on' : 'topic'}
-                  aria-pressed={settings.topic === topic}
-                  onClick={() => update({ topic })}
-                >
-                  <span dir={/^[+\d]/.test(label) ? 'ltr' : undefined}>
-                    {label}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="game-list">
+            {gradeGames(settings.grade).map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                className="game"
+                onClick={() => onPlay(topic)}
+              >
+                <strong>{topicExample(topic)}</strong>
+                <small>{topicLabel(topic, settings.language)}</small>
+              </button>
+            ))}
           </div>
         </div>
       </div>

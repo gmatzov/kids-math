@@ -1,5 +1,5 @@
 import type { Copy } from '../i18n';
-import type { Summary } from '../score';
+import { hintsUsed, type Summary } from '../score';
 
 type ScoreSummaryProps = {
   labels: Copy;
@@ -13,12 +13,10 @@ export default function ScoreSummary({ labels, summary }: ScoreSummaryProps) {
         <span>{labels.correct}</span>
         <strong>{labels.correctOf(summary.correct, summary.entered)}</strong>
       </p>
-      {summary.revealed > 0 ? (
-        <p>
-          <span>{labels.answerShown}</span>
-          <strong>{summary.revealed}</strong>
-        </p>
-      ) : null}
+      <p>
+        <span>{labels.hintsUsed}</span>
+        <strong>{hintsUsed(summary)}</strong>
+      </p>
     </div>
   );
 }

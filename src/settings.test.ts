@@ -5,6 +5,7 @@ import { defaultSettings } from './types';
 describe('settings', () => {
   it('starts at up to 10, addition, four choices, five questions, Hebrew, and quiet', () => {
     expect(defaultSettings).toEqual({
+      grade: 'k',
       topic: 'add10',
       range: 10,
       operation: 'add',
@@ -27,6 +28,7 @@ describe('settings', () => {
         extra: true,
       }),
     ).toEqual({
+      grade: '2',
       topic: 'to100',
       range: 100,
       operation: 'both',

@@ -37,6 +37,10 @@ export function recordPicture(
   };
 }
 
+export function hintsUsed(summary: Summary) {
+  return summary.pictureHints + summary.revealed;
+}
+
 export function allClean(summary: Summary) {
   return summary.entered > 0 && summary.correct === summary.entered;
 }
