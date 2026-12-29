@@ -9,7 +9,23 @@ import {
   selectChoice,
   startRound,
 } from './round';
-import { defaultSettings, type Settings } from './types';
+import { taskKey } from './task';
+import {
+  defaultSettings,
+  topicIds,
+  type Settings,
+  type TopicId,
+} from './types';
+
+function mulberry32(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let next = Math.imul(state ^ (state >>> 15), 1 | state);
+    next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
+    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 const fixed: Settings = { ...defaultSettings, length: 5 };
 
@@ -135,6 +151,25 @@ describe('four choices in a round', () => {
     expect(moved.index).toBe(1);
     expect(moved.status).toBe('answering');
     expect(moved.outcomes[0]).toBe('open');
+  });
+
+  it('asks a different question every time in one round', () => {
+    for (const topic of topicIds) {
+      const settings: Settings = {
+        ...defaultSettings,
+        topic: topic as TopicId,
+        length: 20,
+      };
+      let round = startRound(settings, mulberry32(7));
+      const keys = [taskKey(round.task)];
+      for (let step = 1; step < 20; step += 1) {
+        round = selectChoice(round, round.task.answer);
+        expect(round.status).not.toBe('answering');
+        round = nextProblem(round, settings, mulberry32(7 + step));
+        keys.push(taskKey(round.task));
+      }
+      expect(new Set(keys).size, topic).toBe(20);
+    }
   });
 
   it('opens the end after the last question', () => {

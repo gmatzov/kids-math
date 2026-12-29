@@ -1,5 +1,5 @@
 import { buildChoices } from './choices';
-import { makeTask, taskEquation, type Task } from './task';
+import { freshTask, taskEquation, taskKey, type Task } from './task';
 import { topicMax } from './topics';
 import {
   freshSummary,
@@ -54,6 +54,7 @@ export type RoundState = {
   wrongs: number;
   nudge: boolean;
   hinted: boolean;
+  asked: string[];
   summary: Summary;
 };
 
@@ -61,7 +62,7 @@ export function startRound(
   settings: Settings,
   rng: () => number = Math.random,
 ): RoundState {
-  const task = makeTask(settings.topic, rng);
+  const task = freshTask(settings.topic, rng, []);
   const equation = taskEquation(task);
   const total = settings.length;
   return {
@@ -83,6 +84,7 @@ export function startRound(
     wrongs: 0,
     nudge: false,
     hinted: false,
+    asked: [taskKey(task)],
     summary: freshSummary,
   };
 }
@@ -185,12 +187,14 @@ export function nextProblem(
   if (state.total !== null && nextIndex >= state.total) {
     return { ...state, finished: true };
   }
-  const task = makeTask(settings.topic, rng);
+  const task = freshTask(settings.topic, rng, state.asked);
   const equation = taskEquation(task);
+  const key = taskKey(task);
   return {
     ...state,
     equation,
     task,
+    asked: state.asked.includes(key) ? state.asked : [...state.asked, key],
     choices: choicesFor(task, settings, rng),
     index: nextIndex,
     selected: null,
