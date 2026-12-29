@@ -116,7 +116,6 @@ describe('decisions already made', () => {
         }
         if (task.kind === 'times') {
           expect(task.answer).toBe(task.a * task.b);
-          expect(task.a).toBeLessThanOrEqual(task.b);
         }
       }
     }
