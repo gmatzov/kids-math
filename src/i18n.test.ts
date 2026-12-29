@@ -22,6 +22,8 @@ describe('labels', () => {
     expect(copy.he.hintsUsed).toBe('רמזים');
     expect(copy.he.same).toBe('שווה');
     expect(copy.he.hint).toBe('רמז');
+    expect(copy.he.close).toBe('סגור');
+    expect(copy.en.close).toBe('Close');
     expect(copy.he.show).toBe('הצג תשובה');
     expect(copy.he.type).toBe('מקלדת');
     expect(copy.en.type).toBe('Keyboard');

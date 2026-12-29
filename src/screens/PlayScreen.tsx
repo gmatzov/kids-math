@@ -202,7 +202,7 @@ export default function PlayScreen({
             disabled={ready}
             onClick={onHint}
           >
-            {round.hinted ? labels.show : labels.hint}
+            {round.hinted ? labels.close : labels.hint}
           </button>
           {more ? (
             ready ? (

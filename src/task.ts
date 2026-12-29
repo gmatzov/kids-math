@@ -19,20 +19,37 @@ export const moreLeft = 0;
 export const moreRight = 1;
 export const moreSame = 2;
 
+function orderedPair(left: number, right: number): [number, number] {
+  return left <= right ? [left, right] : [right, left];
+}
+
 export function taskKey(task: Task): string {
   switch (task.kind) {
-    case 'sum':
-      return `sum:${task.equation.a}:${task.equation.op}:${task.equation.b}`;
+    case 'sum': {
+      if (task.equation.op === 'subtract') {
+        return `sum:subtract:${task.equation.a}:${task.equation.b}`;
+      }
+      const [left, right] = orderedPair(task.equation.a, task.equation.b);
+      return `sum:add:${left}:${right}`;
+    }
     case 'sequence':
       return `sequence:${task.shown.map((term) => (term === null ? '?' : term)).join(',')}`;
-    case 'missing':
+    case 'missing': {
+      if (task.equation.op === 'add') {
+        return `missing:add:${task.answer}:${task.equation.answer}`;
+      }
       return `missing:${task.blank}:${task.equation.a}:${task.equation.op}:${task.equation.b}:${task.equation.answer}`;
-    case 'groups':
-      return `groups:${task.groups}:${task.size}`;
+    }
+    case 'groups': {
+      const [left, right] = orderedPair(task.groups, task.size);
+      return `groups:${left}:${right}`;
+    }
     case 'share':
       return `share:${task.total}:${task.parts}`;
-    case 'times':
-      return `times:${task.a}:${task.b}`;
+    case 'times': {
+      const [left, right] = orderedPair(task.a, task.b);
+      return `times:${left}:${right}`;
+    }
     case 'jump':
       return `jump:${task.shown.join(',')}`;
     case 'more':

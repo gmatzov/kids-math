@@ -23,6 +23,7 @@ export type Copy = {
   go: string;
   check: string;
   hint: string;
+  close: string;
   show: string;
   count: string;
   next: string;
@@ -79,6 +80,7 @@ export const copy: Record<Language, Copy> = {
     go: 'יאללה',
     check: 'בדיקה',
     hint: 'רמז',
+    close: 'סגור',
     show: 'הצג תשובה',
     count: 'ספרו',
     next: 'הבא',
@@ -133,6 +135,7 @@ export const copy: Record<Language, Copy> = {
     go: 'Come on',
     check: 'Check',
     hint: 'Hint',
+    close: 'Close',
     show: 'Show answer',
     count: 'Count',
     next: 'Next',

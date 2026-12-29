@@ -7,12 +7,13 @@ import {
   pressDigit,
   pressErase,
   selectChoice,
-  revealAnswer,
+  hideHint,
   showHint,
   startRound,
   type RoundState,
 } from './round';
-import { topicMax } from './topics';
+import { screenFor } from './screen';
+import { playSettings, topicMax } from './topics';
 import EndScreen from './screens/EndScreen';
 import HomeScreen from './screens/HomeScreen';
 import PlayScreen from './screens/PlayScreen';
@@ -43,7 +44,7 @@ export default function App() {
   }
 
   function playTopic(topic: TopicId) {
-    const next = { ...settings, topic };
+    const next = playSettings(settings, topic);
     setSettings(next);
     setRound(startRound(next));
   }
@@ -63,7 +64,7 @@ export default function App() {
     });
   }
 
-  const screen = round?.finished ? 'done' : round ? 'play' : place;
+  const screen = screenFor(place, round);
 
   return (
     <>
@@ -114,7 +115,7 @@ export default function App() {
           onErase={() => changeRound((current) => pressErase(current))}
           onHint={() =>
             changeRound((current) =>
-              current.hinted ? revealAnswer(current) : showHint(current),
+              current.hinted ? hideHint(current) : showHint(current),
             )
           }
           onCheck={() => changeRound((current) => checkAnswer(current))}

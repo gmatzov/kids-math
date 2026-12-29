@@ -54,6 +54,7 @@ export type RoundState = {
   wrongs: number;
   nudge: boolean;
   hinted: boolean;
+  hintUsed: boolean;
   asked: string[];
   summary: Summary;
 };
@@ -84,6 +85,7 @@ export function startRound(
     wrongs: 0,
     nudge: false,
     hinted: false,
+    hintUsed: false,
     asked: [taskKey(task)],
     summary: freshSummary,
   };
@@ -94,10 +96,16 @@ export function showHint(state: RoundState): RoundState {
   return {
     ...state,
     hinted: true,
+    hintUsed: true,
     nudge: false,
     entered: true,
-    summary: recordPicture(state.summary, state.entered, false),
+    summary: recordPicture(state.summary, state.entered, state.hintUsed),
   };
+}
+
+export function hideHint(state: RoundState): RoundState {
+  if (state.status !== 'answering' || !state.hinted) return state;
+  return { ...state, hinted: false };
 }
 
 export function pressDigit(
@@ -173,7 +181,7 @@ export function checkAnswer(state: RoundState): RoundState {
     shake: state.mode === 'type' ? state.shake + 1 : state.shake,
     summary: recordAnswer(state.summary, false, state.entered),
   };
-  if (wrongs >= 3) return revealAnswer(missed);
+  if (wrongs >= 2) return revealAnswer(missed);
   return missed;
 }
 
@@ -204,6 +212,7 @@ export function nextProblem(
     wrongs: 0,
     nudge: false,
     hinted: false,
+    hintUsed: false,
     status: 'answering',
     feedback: 'none',
   };

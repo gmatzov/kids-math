@@ -1,5 +1,5 @@
 import type { Language } from './i18n';
-import type { GradeId, Operation, TopicId } from './types';
+import type { GradeId, Operation, Settings, TopicId } from './types';
 
 export type Cap = 10 | 20 | 100 | 1000 | 10000;
 
@@ -250,6 +250,10 @@ export function topicOperation(topic: TopicId): Operation | null {
     default:
       return null;
   }
+}
+
+export function playSettings(settings: Settings, topic: TopicId): Settings {
+  return { ...settings, topic };
 }
 
 export function topicPrompt(topic: TopicId, language: Language): string {

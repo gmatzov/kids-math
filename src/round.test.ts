@@ -4,7 +4,7 @@ import {
   nextProblem,
   pressDigit,
   pressErase,
-  revealAnswer,
+  hideHint,
   showHint,
   selectChoice,
   startRound,
@@ -105,18 +105,15 @@ describe('four choices in a round', () => {
     expect(round.outcomes[0]).toBe('half');
   });
 
-  it('shows the answer after three misses and leaves the star empty', () => {
+  it('shows the answer after two misses and leaves the star empty', () => {
     let round = startRound(fixed, () => 0);
     const misses = round.choices.filter(
       (choice) => choice !== round.equation.answer,
     );
-    misses.slice(0, 2).forEach((choice) => {
-      round = selectChoice(round, choice);
-    });
+    round = selectChoice(round, misses[0] ?? 1);
     expect(round.status).toBe('answering');
-    expect(round.nudge).toBe(true);
     expect(round.outcomes[0]).toBe('open');
-    round = selectChoice(round, misses[2] ?? 1);
+    round = selectChoice(round, misses[1] ?? 2);
     expect(round.status).toBe('revealed');
     expect(round.feedback).toBe('revealed');
     expect(round.outcomes[0]).toBe('open');
@@ -127,7 +124,7 @@ describe('four choices in a round', () => {
     });
   });
 
-  it('shows circles first and the answer only on the next tap', () => {
+  it('opens the hint once and closes it without showing the answer', () => {
     let round = startRound(fixed, () => 0);
     expect(round.status).toBe('answering');
     round = showHint(round);
@@ -136,21 +133,15 @@ describe('four choices in a round', () => {
     expect(round.summary.pictureHints).toBe(1);
     expect(round.summary.revealed).toBe(0);
     expect(showHint(round)).toBe(round);
-    round = revealAnswer(round);
-    expect(round.status).toBe('revealed');
-    expect(round.feedback).toBe('revealed');
-    expect(round.summary).toMatchObject({
-      correct: 0,
-      pictureHints: 1,
-      revealed: 1,
-      entered: 1,
-    });
+    round = hideHint(round);
+    expect(round.hinted).toBe(false);
+    expect(round.status).toBe('answering');
+    expect(round.summary.pictureHints).toBe(1);
+    expect(round.summary.revealed).toBe(0);
+    round = showHint(round);
+    expect(round.hinted).toBe(true);
+    expect(round.summary.pictureHints).toBe(1);
     expect(round.outcomes[0]).toBe('open');
-    expect(revealAnswer(round)).toBe(round);
-    const moved = nextProblem(round, fixed, () => 0.4);
-    expect(moved.index).toBe(1);
-    expect(moved.status).toBe('answering');
-    expect(moved.outcomes[0]).toBe('open');
   });
 
   it('asks a different question every time in one round', () => {
