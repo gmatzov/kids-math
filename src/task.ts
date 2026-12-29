@@ -40,10 +40,8 @@ export function taskKey(task: Task): string {
       }
       return `missing:${task.blank}:${task.equation.a}:${task.equation.op}:${task.equation.b}:${task.equation.answer}`;
     }
-    case 'groups': {
-      const [left, right] = orderedPair(task.groups, task.size);
-      return `groups:${left}:${right}`;
-    }
+    case 'groups':
+      return `groups:${task.groups}:${task.size}`;
     case 'share':
       return `share:${task.total}:${task.parts}`;
     case 'times': {

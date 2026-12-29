@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { defaultLanguage } from './i18n';
 import {
@@ -65,10 +68,6 @@ function fact(task: Task): string {
     );
     return `add:${left}:${right}`;
   }
-  if (task.kind === 'groups') {
-    const [left, right] = [task.groups, task.size].sort((a, b) => a - b);
-    return `groups:${left}:${right}`;
-  }
   return taskKey(task);
 }
 
@@ -83,6 +82,11 @@ function playRound(topic: TopicId, seed: number) {
   }
   return facts;
 }
+
+const styles = readFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), 'styles.css'),
+  'utf8',
+);
 
 describe('decisions already made', () => {
   it('has no fraction game', () => {
@@ -161,7 +165,10 @@ describe('decisions already made', () => {
       answer: 3,
     });
     expect(takeThree).not.toBe(takeFive);
-    for (const topic of ['times', 'add10', 'both10', 'groups'] as TopicId[]) {
+    expect(
+      taskKey({ kind: 'groups', groups: 4, size: 5, answer: 20 }),
+    ).not.toBe(taskKey({ kind: 'groups', groups: 5, size: 4, answer: 20 }));
+    for (const topic of ['times', 'add10', 'both10'] as TopicId[]) {
       const facts = playRound(topic, 11);
       expect(new Set(facts).size, topic).toBe(20);
     }
@@ -240,6 +247,15 @@ describe('decisions already made', () => {
     expect(round.status).toBe('answering');
     expect(round.summary.revealed).toBe(0);
     expect(hintsUsed(round.summary)).toBe(1);
+  });
+
+  it('lets the play screen stay still and scrolls only an open hint', () => {
+    expect(styles).toMatch(/body\s*\{[^}]*overflow:\s*hidden/);
+    expect(styles).toMatch(/\.page\s*\{[^}]*overflow:\s*hidden/);
+    expect(styles).toMatch(
+      /\.hint-scroll \.hint-card\s*\{[^}]*overflow-y:\s*auto/,
+    );
+    expect(styles).not.toMatch(/\.play-scroll\s*\{[^}]*overflow-y:\s*auto/);
   });
 
   it('starts in Hebrew, with the sound off, for 5, 10, or 20 questions', () => {

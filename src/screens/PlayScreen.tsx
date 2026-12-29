@@ -121,7 +121,7 @@ export default function PlayScreen({
             onToggle={onToggleSound}
           />
         </div>
-        <div className="play-scroll">
+        <div className="play-head">
           <div className="stage">
             <Buddy name={answerShown || cheer.on ? 'balloon' : 'ball'} small />
           </div>
@@ -150,14 +150,7 @@ export default function PlayScreen({
             feedback ? (
               <p className={feedbackClass}>{feedback}</p>
             ) : null
-          ) : hintOpen ? (
-            <TaskHint
-              task={round.task}
-              caption={answerShown ? labels.hereIsTheAnswer : labels.count}
-              language={settings.language}
-              shown={answerShown}
-            />
-          ) : (
+          ) : hintOpen ? null : (
             <p className={feedbackClass} aria-live="polite">
               {feedback}
             </p>
@@ -165,36 +158,48 @@ export default function PlayScreen({
           {round.nudge && !hintOpen ? (
             <p className="nudge">{labels.tryHint}</p>
           ) : null}
-          {more ? null : round.mode === 'choices' ? (
-            <ChoiceButtons
-              choices={round.choices}
-              selected={round.selected}
-              faded={round.faded}
-              marked={answerShown ? round.task.answer : null}
-              locked={ready}
-              onSelect={onSelect}
-            />
-          ) : (
-            <>
-              <p
-                key={round.shake}
-                className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
-              >
-                {answerShown
-                  ? round.task.answer
-                  : round.typed === ''
-                    ? '?'
-                    : round.typed}
-              </p>
-              <NumberPad
-                labels={labels}
-                locked={ready}
-                onDigit={onDigit}
-                onErase={onErase}
-              />
-            </>
-          )}
         </div>
+        {hintOpen && !more ? (
+          <div className="hint-scroll">
+            <TaskHint
+              task={round.task}
+              caption={answerShown ? labels.hereIsTheAnswer : labels.count}
+              language={settings.language}
+              shown={answerShown}
+            />
+          </div>
+        ) : (
+          <div className="play-gap" />
+        )}
+        {more ? null : round.mode === 'choices' ? (
+          <ChoiceButtons
+            choices={round.choices}
+            selected={round.selected}
+            faded={round.faded}
+            marked={answerShown ? round.task.answer : null}
+            locked={ready}
+            onSelect={onSelect}
+          />
+        ) : (
+          <>
+            <p
+              key={round.shake}
+              className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
+            >
+              {answerShown
+                ? round.task.answer
+                : round.typed === ''
+                  ? '?'
+                  : round.typed}
+            </p>
+            <NumberPad
+              labels={labels}
+              locked={ready}
+              onDigit={onDigit}
+              onErase={onErase}
+            />
+          </>
+        )}
         <div className="play-dock">
           <button
             type="button"

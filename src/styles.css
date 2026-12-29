@@ -59,7 +59,7 @@ button:disabled {
   overflow: hidden;
   display: flex;
   justify-content: center;
-  padding: 46px 12px 8px;
+  padding: 46px 12px max(8px, env(safe-area-inset-bottom));
 }
 
 .column {
@@ -80,6 +80,8 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding-bottom: 16px;
+  scrollbar-gutter: stable;
 }
 
 h1 {
@@ -410,24 +412,12 @@ h1 {
 }
 
 .dot.is-ten {
-  width: 46px;
-  height: 20px;
-  border-radius: 14px;
+  width: 32px;
+  height: 22px;
+  border-radius: 8px;
   background: var(--paper);
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-
-.ten-dots {
-  display: grid;
-  grid-template-columns: repeat(5, 4px);
-  gap: 2px;
-}
-
-.ten-dots i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .dot.is-ten.is-b {
@@ -462,12 +452,6 @@ h1 {
   padding: 3px;
   border: 2px dashed var(--line);
   border-radius: 10px;
-}
-
-.times-grid {
-  display: grid;
-  gap: 2px;
-  justify-content: center;
 }
 
 .note {
@@ -700,14 +684,43 @@ h1 {
   min-height: 40px;
 }
 
-.play-scroll {
+.play-head,
+.choices,
+.typed,
+.pad,
+.play-dock,
+.play-tools {
+  flex: none;
+}
+
+.play-gap {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.hint-scroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+}
+
+.hint-scroll .hint-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.hint-scroll .hint-join {
+  flex: none;
+  min-height: auto;
+  overflow: visible;
 }
 
 .play-dock {

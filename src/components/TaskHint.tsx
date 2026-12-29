@@ -85,14 +85,7 @@ export default function TaskHint({
   return (
     <div className="hint-card">
       <p className="hint-caption">{caption}</p>
-      <div
-        className="times-grid"
-        style={{ gridTemplateColumns: `repeat(${task.b}, 12px)` }}
-      >
-        {Array.from({ length: task.a * task.b }, (_, index) => (
-          <span key={index} className="dot is-mini" />
-        ))}
-      </div>
+      <Groups groups={task.a} size={task.b} />
     </div>
   );
 }

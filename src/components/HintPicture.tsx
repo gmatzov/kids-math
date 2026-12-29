@@ -52,17 +52,13 @@ function Pile({ tokens }: { tokens: HintToken[] }) {
                 .filter(Boolean)
                 .join(' ')}
             >
-              {token.kind === 'ten' ? (
-                <span className="ten-dots">
-                  {Array.from({ length: 10 }, (_, dot) => (
-                    <i key={dot} />
-                  ))}
-                </span>
-              ) : token.kind === 'thousand' ? (
-                '1000'
-              ) : token.kind === 'hundred' ? (
-                '100'
-              ) : null}
+              {token.kind === 'ten'
+                ? '10'
+                : token.kind === 'thousand'
+                  ? '1000'
+                  : token.kind === 'hundred'
+                    ? '100'
+                    : null}
             </span>
           ))}
         </div>
