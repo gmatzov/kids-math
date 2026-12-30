@@ -90,7 +90,44 @@ describe('four choices in a round', () => {
     round = checkAnswer(round);
     expect(round.status).toBe('correct');
     expect(round.feedback).toBe('fixed');
+    expect(round.typed).toBe('0');
     expect(round.outcomes[0]).toBe('half');
+  });
+
+  it('replaces a wrong number so the next try appears', () => {
+    const typing = { ...defaultSettings, answerMode: 'type' as const };
+    let round = startRound(typing, () => 0);
+    const equation = { a: 1, b: 1, op: 'add' as const, answer: 2 };
+    round = { ...round, equation, task: { kind: 'sum', equation, answer: 2 } };
+    round = pressDigit(round, '9', 2, 10);
+    round = checkAnswer(round);
+    expect(round.feedback).toBe('wrong');
+    expect(round.typed).toBe('9');
+    round = pressDigit(round, '2', 2, 10);
+    expect(round.typed).toBe('2');
+    round = checkAnswer(round);
+    expect(round.status).toBe('correct');
+    expect(round.feedback).toBe('fixed');
+    expect(round.typed).toBe('2');
+    expect(round.outcomes[0]).toBe('half');
+  });
+
+  it('builds the whole next try after a miss', () => {
+    const typing = { ...defaultSettings, answerMode: 'type' as const };
+    let round = startRound(typing, () => 0);
+    const equation = { a: 6, b: 4, op: 'add' as const, answer: 10 };
+    round = { ...round, equation, task: { kind: 'sum', equation, answer: 10 } };
+    round = pressDigit(round, '9', 2, 10);
+    round = checkAnswer(round);
+    expect(round.typed).toBe('9');
+    round = pressDigit(round, '1', 2, 10);
+    expect(round.typed).toBe('1');
+    round = pressDigit(round, '0', 2, 10);
+    expect(round.typed).toBe('10');
+    round = checkAnswer(round);
+    expect(round.status).toBe('correct');
+    expect(round.feedback).toBe('fixed');
+    expect(round.typed).toBe('10');
   });
 
   it('fills half a star when a wrong choice is fixed', () => {

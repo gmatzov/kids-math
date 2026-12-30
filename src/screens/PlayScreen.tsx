@@ -186,7 +186,7 @@ export default function PlayScreen({
               key={round.shake}
               className={round.feedback === 'wrong' ? 'typed shake' : 'typed'}
             >
-              {answerShown
+              {round.status === 'revealed'
                 ? round.task.answer
                 : round.typed === ''
                   ? '?'

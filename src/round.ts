@@ -115,9 +115,10 @@ export function pressDigit(
   max = Number.POSITIVE_INFINITY,
 ): RoundState {
   if (state.status !== 'answering' || state.mode !== 'type') return state;
+  const base = state.feedback === 'wrong' ? '' : state.typed;
   return {
     ...state,
-    typed: applyDigit(state.typed, digit, cap, max),
+    typed: applyDigit(base, digit, cap, max),
     feedback: 'none',
   };
 }
