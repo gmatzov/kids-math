@@ -1,4 +1,4 @@
-const CACHE = 'kids-math-9';
+const CACHE = 'kids-math-10';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
