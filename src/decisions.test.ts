@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { defaultLanguage } from './i18n';
 import {
+  checkAnswer,
   hideHint,
   nextProblem,
+  pressDigit,
   selectChoice,
   showHint,
   startRound,
@@ -232,6 +234,33 @@ describe('decisions already made', () => {
     revealed = selectChoice(revealed, misses[0] ?? 1);
     expect(revealed.status).toBe('answering');
     revealed = selectChoice(revealed, misses[1] ?? 2);
+    expect(revealed.status).toBe('revealed');
+    expect(revealed.outcomes[0]).toBe('open');
+  });
+
+  it('shows the next typed number after a miss, and reveals a second miss', () => {
+    const typing: Settings = { ...defaultSettings, answerMode: 'type' };
+    const equation = { a: 1, b: 1, op: 'add' as const, answer: 2 };
+    const sum = { kind: 'sum' as const, equation, answer: 2 };
+    let fixed = startRound(typing, () => 0);
+    fixed = { ...fixed, equation, task: sum };
+    fixed = pressDigit(fixed, '9', 2, 10);
+    fixed = checkAnswer(fixed);
+    expect(fixed.typed).toBe('9');
+    fixed = pressDigit(fixed, '2', 2, 10);
+    expect(fixed.typed).toBe('2');
+    fixed = checkAnswer(fixed);
+    expect(fixed.feedback).toBe('fixed');
+    expect(fixed.typed).toBe('2');
+    expect(fixed.outcomes[0]).toBe('half');
+
+    let revealed = startRound(typing, () => 0);
+    revealed = { ...revealed, equation, task: sum };
+    revealed = pressDigit(revealed, '9', 2, 10);
+    revealed = checkAnswer(revealed);
+    revealed = pressDigit(revealed, '8', 2, 10);
+    expect(revealed.typed).toBe('8');
+    revealed = checkAnswer(revealed);
     expect(revealed.status).toBe('revealed');
     expect(revealed.outcomes[0]).toBe('open');
   });
